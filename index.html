@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>島味開店王｜上癮強化版</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+    }
+
+    :root {
+      --ink: #2c241d;
+      --muted: #6f655c;
+      --paper: #fffaf2;
+      --card: #ffffff;
+      --line: #e7ceb0;
+      --accent: #d85c22;
+      --accent-2: #16847a;
+      --gold: #f0b429;
+      --good: #248f56;
+      --bad: #b93a32;
+      --violet: #7650a6;
+      --shadow: 0 14px 34px rgba(77, 54, 31, 0.13);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(216, 92, 34, 0.14), transparent 38%),
+        linear-gradient(315deg, rgba(22, 132, 122, 0.13), transparent 40%),
+        #f5ecdf;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: var(--accent);
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(73, 40, 18, 0.18);
+      transition: transform 0.16s ease, filter 0.16s ease, opacity 0.16s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    button.secondary { background: #6d7676; }
+    button.success { background: var(--good); }
+    button.purple { background: var(--violet); }
+    button.teal { background: var(--accent-2); }
+    button.ghost {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid #d8bb92;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #684000;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: 22px 22px 18px;
+      color: white;
+      background:
+        linear-gradient(135deg, rgba(41, 29, 20, 0.92), rgba(127, 53, 22, 0.9)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 60px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      max-width: 1500px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0;
+      letter-spacing: 2px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.12;
+    }
+
+    .subtitle {
+      margin: 9px 0 0;
+      color: #ffe0b4;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .stamp-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .stamp {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 8px 11px;
+      color: #fff8eb;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .setup {
+      max-width: 1050px;
+      margin: 22px auto;
+      padding: 20px;
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .setup h2,
+    .setup h3 {
+      margin: 0 0 13px;
+      color: #974300;
+    }
+
+    .setup-grid,
+    .name-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .setup-player-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .setup-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .container {
+      display: none;
+      grid-template-columns: minmax(680px, 1.45fr) minmax(390px, 0.95fr);
+      gap: 18px;
+      max-width: 1560px;
+      margin: auto;
+      padding: 18px;
+    }
+
+    .panel {
+      background: rgba(255, 250, 242, 0.96);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      color: #924000;
+      font-size: 22px;
+    }
+
+    .turn-banner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      color: #fff7ea;
+      background:
+        linear-gradient(135deg, #2b2018, #66391c),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.07) 0 12px, transparent 12px 24px);
+    }
+
+    .turn-name {
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .turn-note {
+      margin-top: 4px;
+      color: #ffdba8;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .quick-meters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .meter {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      min-height: 74px;
+    }
+
+    .meter-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .meter-value {
+      margin-top: 5px;
+      font-size: 21px;
+      color: #bd4b10;
+      font-weight: 900;
+    }
+
+    .meter small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .trend-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .trend-card {
+      min-height: 82px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--accent-2);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .trend-card.hot {
+      border-left-color: var(--gold);
+    }
+
+    .tiny-title {
+      margin-bottom: 5px;
+      color: #744000;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .tiny-copy {
+      color: #51463e;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .board-wrap {
+      border: 1px solid rgba(141, 87, 32, 0.18);
+      border-radius: 16px;
+      padding: 12px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.66), rgba(255,255,255,0.3)),
+        repeating-linear-gradient(0deg, rgba(216,92,34,0.05) 0 1px, transparent 1px 42px);
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(88px, 1fr));
+      gap: 10px;
+    }
+
+    .tile {
+      position: relative;
+      min-height: 122px;
+      overflow: hidden;
+      padding: 9px;
+      border: 2px solid #e1c49c;
+      border-radius: 13px;
+      background: #fff;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tile::after {
+      content: "";
+      position: absolute;
+      right: -24px;
+      bottom: -27px;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.08;
+    }
+
+    .tile.active-tile {
+      border-color: var(--accent);
+      background: #fff2d4;
+      box-shadow: 0 0 0 4px rgba(216, 92, 34, 0.18);
+    }
+
+    .tile.just-landed {
+      animation: landedPulse 0.8s ease;
+    }
+
+    .tile-icon {
+      font-size: 22px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .tile-number {
+      position: absolute;
+      top: 7px;
+      right: 9px;
+      color: #a69a8c;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .tile-name {
+      position: relative;
+      min-height: 38px;
+      padding-right: 20px;
+      color: #523000;
+      font-size: 14px;
+      line-height: 1.35;
+      font-weight: 900;
+    }
+
+    .tile-type {
+      position: relative;
+      display: inline-block;
+      margin: 6px 0;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #693600;
+      background: #f3e1c8;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .tile-desc {
+      position: relative;
+      color: #5b5149;
+      font-size: 12px;
+      line-height: 1.38;
+    }
+
+    .players-on-tile {
+      position: relative;
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+    }
+
+    .mini-player {
+      display: inline-flex;
+      min-width: 29px;
+      min-height: 29px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e3c69a;
+      border-radius: 999px;
+      background: #fff8e8;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .move-pop {
+      animation: movePop 0.65s ease;
+    }
+
+    .tile-type-食材 { color: #218d51; border-color: #5dc98c; }
+    .tile-type-事件 { color: #7e48a6; border-color: #b78bd1; }
+    .tile-type-夜市 { color: #b8860b; border-color: #f0c14a; }
+    .tile-type-料理 { color: #c5453a; border-color: #e77b72; }
+    .tile-type-升級 { color: #2877ad; border-color: #77b7e5; }
+    .tile-type-比賽 { color: #d36a00; border-color: #f4a742; }
+    .tile-type-挑戰 { color: #b93a32; border-color: #e8665d; }
+    .tile-type-交換 { color: #16847a; border-color: #5fcac0; }
+    .tile-type-機會 { color: #5964bb; border-color: #9aa3ee; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      min-height: 70px;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-title {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .stat-value {
+      margin-top: 5px;
+      color: #c65300;
+      font-size: 21px;
+      font-weight: 900;
+      word-break: break-word;
+    }
+
+    .stat-card.bump {
+      animation: statBump 0.42s ease;
+    }
+
+    .meter.bump {
+      animation: statBump 0.42s ease;
+    }
+
+    .dice-rolling {
+      display: inline-block;
+      animation: diceRoll 0.5s ease-in-out infinite;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 8px 10px;
+      background: #a7671a;
+      font-size: 13px;
+      box-shadow: none;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(216, 92, 34, 0.16);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .section-title {
+      margin: 14px 0 8px;
+      color: #844100;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-height: 35px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 31px;
+      padding: 6px 10px;
+      border: 1px solid #e0b87c;
+      border-radius: 999px;
+      background: #f8e3c4;
+      color: #613300;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .tag.green {
+      background: #e7f8ef;
+      border-color: #64bd89;
+      color: #1d6f42;
+    }
+
+    .tag.red {
+      background: #fdecea;
+      border-color: #ec7063;
+      color: #922b21;
+    }
+
+    .tag.blue {
+      background: #e9f4fb;
+      border-color: #77b7e5;
+      color: #245d83;
+    }
+
+    .card,
+    .recipe-card,
+    .mission-card,
+    .player-card,
+    .achievement-card {
+      margin-bottom: 9px;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .recipe-card.ready {
+      border-color: var(--gold);
+      background: #fff7dc;
+      animation: readyGlow 1.1s ease-in-out infinite;
+    }
+
+    .completed {
+      border-color: #61ba87;
+      background: #eafaf1;
+    }
+
+    .card-title,
+    .recipe-title,
+    .mission-title,
+    .achievement-title {
+      color: #6d3900;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+
+    .card-info,
+    .recipe-info,
+    .mission-info,
+    .achievement-info,
+    .player-detail {
+      color: #534941;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .progress {
+      overflow: hidden;
+      height: 9px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: #ead9c4;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent-2), var(--gold));
+      transition: width 0.22s ease;
+    }
+
+    .player-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .player-card.current {
+      border: 3px solid var(--accent);
+      background: #fff2d4;
+    }
+
+    .player-card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .player-name {
+      color: #693600;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .player-score {
+      color: #bd4b10;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .log-box {
+      height: 260px;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 12px;
+      background: #2d241c;
+      color: #fff6e8;
+      font-size: 13px;
+      line-height: 1.58;
+    }
+
+    .log-item {
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.13);
+    }
+
+    .toast-container {
+      position: fixed;
+      z-index: 40;
+      top: 16px;
+      right: 16px;
+      display: grid;
+      gap: 10px;
+      width: min(380px, calc(100vw - 32px));
+    }
+
+    .toast {
+      padding: 12px 14px;
+      border-left: 6px solid var(--gold);
+      border-radius: 12px;
+      background: #33261d;
+      color: #fff7ea;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.24);
+      font-size: 14px;
+      line-height: 1.45;
+      animation: toastIn 0.28s ease, toastOut 0.3s ease 3s forwards;
+    }
+
+    .toast.good { border-left-color: #58d68d; }
+    .toast.warn { border-left-color: #ec7063; }
+
+    .floating-reward {
+      position: fixed;
+      z-index: 35;
+      pointer-events: none;
+      color: #d35400;
+      font-size: 26px;
+      font-weight: 1000;
+      text-shadow: 0 2px 0 #fff3cd, 0 4px 18px rgba(0,0,0,0.18);
+      animation: floatReward 1.15s ease-out forwards;
+    }
+
+    .modal-bg {
+      position: fixed;
+      z-index: 32;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(32, 22, 15, 0.58);
+    }
+
+    .modal {
+      width: min(760px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 21px;
+      border: 3px solid var(--accent);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: 0 18px 54px rgba(0,0,0,0.28);
+    }
+
+    .modal h2 {
+      margin-bottom: 12px;
+      color: #c65300;
+      font-size: 28px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .choice-card {
+      min-height: 170px;
+      padding: 14px;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      text-align: left;
+    }
+
+    .choice-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #723b00;
+      font-size: 18px;
+    }
+
+    .rank-table {
+      width: 100%;
+      margin: 13px 0;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .rank-table th,
+    .rank-table td {
+      border: 1px solid var(--line);
+      padding: 9px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .rank-table th {
+      background: #f4d7ad;
+      color: #5b3200;
+    }
+
+    .help-content {
+      color: #35291f;
+      text-align: left;
+      line-height: 1.7;
+    }
+
+    .help-content h3 {
+      margin: 16px 0 7px;
+      padding-left: 8px;
+      border-left: 5px solid var(--accent);
+      color: #994500;
+    }
+
+    .formula-box {
+      margin: 10px 0;
+      padding: 11px;
+      border: 1px solid #e0b87c;
+      border-radius: 10px;
+      background: #fff3cd;
+      color: #6d3900;
+      font-weight: 900;
+    }
+
+    @keyframes diceRoll {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(16deg) scale(1.22); }
+      50% { transform: rotate(-14deg) scale(0.96); }
+      75% { transform: rotate(12deg) scale(1.16); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    @keyframes landedPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(216,92,34,0.55); }
+      45% { transform: scale(1.035); box-shadow: 0 0 0 8px rgba(216,92,34,0.18); }
+      100% { transform: scale(1); box-shadow: 0 0 0 4px rgba(216,92,34,0.18); }
+    }
+
+    @keyframes movePop {
+      0% { transform: translateY(-8px) scale(0.76); opacity: 0.35; }
+      60% { transform: translateY(0) scale(1.22); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes statBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.06); background: #fff3cd; }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes readyGlow {
+      0% { box-shadow: 0 0 0 0 rgba(240,180,41,0.28); }
+      50% { box-shadow: 0 0 0 5px rgba(240,180,41,0.18); }
+      100% { box-shadow: 0 0 0 0 rgba(240,180,41,0.28); }
+    }
+
+    @keyframes toastIn {
+      from { transform: translateX(20px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes toastOut {
+      to { transform: translateX(20px); opacity: 0; }
+    }
+
+    @keyframes floatReward {
+      0% { transform: translateY(0) scale(0.92); opacity: 0; }
+      18% { opacity: 1; }
+      100% { transform: translateY(-62px) scale(1.08); opacity: 0; }
+    }
+
+    @media (max-width: 1160px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .board {
+        grid-template-columns: repeat(4, minmax(100px, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      header {
+        padding: 18px 14px 14px;
+      }
+
+      .hero,
+      .turn-banner,
+      .trend-strip,
+      .choice-grid,
+      .setup-grid,
+      .name-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stamp-row {
+        justify-content: flex-start;
+      }
+
+      .container,
+      .setup {
+        padding: 12px;
+        margin: 12px auto;
+      }
+
+      .quick-meters,
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="hero">
+      <div>
+        <h1>島味開店王｜上癮強化版</h1>
+        <p class="subtitle">多人輪流、二選一事件、料理連擊、流行趨勢、地方委託與搶客互動。每一回合都要做一個小決策。</p>
+      </div>
+      <div class="stamp-row" aria-label="遊戲特色">
+        <span class="stamp">🍱 料理收集</span>
+        <span class="stamp">🔥 連擊加成</span>
+        <span class="stamp">🎯 委託任務</span>
+        <span class="stamp">🤝 玩家互動</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <section id="setup" class="setup">
+    <h2>遊戲設定</h2>
+    <div class="setup-grid">
+      <div>
+        <label for="playerCount">玩家人數</label>
+        <select id="playerCount" onchange="renderNameInputs()">
+          <option value="2">2 人</option>
+          <option value="3">3 人</option>
+          <option value="4">4 人</option>
+        </select>
+      </div>
+      <div>
+        <label for="maxRound">總回合數</label>
+        <select id="maxRound">
+          <option value="18">18 回合｜快節奏</option>
+          <option value="28" selected>28 回合｜標準局</option>
+          <option value="40">40 回合｜長線經營</option>
+          <option value="0">無上限｜自由遊玩</option>
+        </select>
+      </div>
+      <div>
+        <label for="gamePace">獎勵節奏</label>
+        <select id="gamePace">
+          <option value="normal" selected>標準｜策略與運氣平衡</option>
+          <option value="wild">刺激｜事件更大、錢更快</option>
+          <option value="tight">硬派｜資源較少、競爭更緊</option>
+        </select>
+      </div>
+      <div>
+        <label for="soundToggle">音效</label>
+        <select id="soundToggle">
+          <option value="on" selected>開啟簡短音效</option>
+          <option value="off">關閉音效</option>
+        </select>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px;">玩家名稱與角色</h3>
+    <div id="nameInputs" class="name-grid"></div>
+
+    <div class="setup-actions">
+      <button onclick="startGame()">開始遊戲</button>
+      <button class="ghost" id="continueBtn" onclick="loadSavedGame()" style="display:none;">繼續上次進度</button>
+    </div>
+  </section>
+
+  <main id="gameArea" class="container">
+    <section class="panel">
+      <div class="turn-banner">
+        <div>
+          <div id="turnName" class="turn-name">目前輪到：玩家 1</div>
+          <div id="turnNote" class="turn-note">擲骰後會觸發格子效果，之後可做料理、升級、搶客或使用角色技能。</div>
+        </div>
+        <button class="success" id="endTurnBtn" onclick="endTurn()" disabled>結束回合</button>
+      </div>
+
+      <div class="quick-meters">
+        <div class="meter">
+          <div class="meter-label">目前回合</div>
+          <div id="round" class="meter-value">1 / 28</div>
+        </div>
+        <div class="meter">
+          <div class="meter-label">骰子</div>
+          <div id="dice" class="meter-value">-</div>
+        </div>
+        <div class="meter">
+          <div class="meter-label">料理連擊</div>
+          <div id="combo" class="meter-value">x1.0</div>
+          <small id="comboHint">完成料理可提升連擊。</small>
+        </div>
+        <div class="meter">
+          <div class="meter-label">位置</div>
+          <div id="position" class="meter-value">起點</div>
+        </div>
+      </div>
+
+      <div class="trend-strip">
+        <div class="trend-card hot">
+          <div class="tiny-title">本輪流行趨勢</div>
+          <div id="trendInfo" class="tiny-copy">尚未開始</div>
+        </div>
+        <div class="trend-card">
+          <div class="tiny-title">限時委託</div>
+          <div id="dailyInfo" class="tiny-copy">尚未開始</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>台灣美食路線</h2>
+        <button class="ghost" onclick="saveGame()">儲存進度</button>
+      </div>
+      <div class="board-wrap">
+        <div id="board" class="board"></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>經營控制台</h2>
+
+      <div class="stats">
+        <div class="stat-card"><div class="stat-title">金幣</div><div id="money" class="stat-value">500</div></div>
+        <div class="stat-card"><div class="stat-title">人氣</div><div id="popularity" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-title">風味值</div><div id="flavor" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-title">店面等級</div><div id="shopLevel" class="stat-value">1</div></div>
+        <div class="stat-card"><div class="stat-title">完成料理</div><div id="cookCount" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-title">總分</div><div id="score" class="stat-value">0</div></div>
+      </div>
+
+      <div class="actions">
+        <button id="rollBtn" onclick="rollDice()">擲骰子</button>
+        <button class="success" onclick="tryCook()">製作料理</button>
+        <button class="teal" onclick="upgradeShop()">升級店面</button>
+        <button class="purple" onclick="useSpecialSkill()">角色技能</button>
+        <button onclick="stealCustomers()">擺攤搶客</button>
+        <button class="secondary" onclick="openCookbook()">料理圖鑑</button>
+        <button class="ghost" onclick="showHelp()">遊戲說明</button>
+        <button class="secondary" onclick="restartToSetup()">重新設定</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('tabPlayer', this)">目前玩家</button>
+        <button class="tab-btn" onclick="switchTab('tabMission', this)">任務/成就</button>
+        <button class="tab-btn" onclick="switchTab('tabRank', this)">排行榜</button>
+        <button class="tab-btn" onclick="switchTab('tabLog', this)">紀錄</button>
+      </div>
+
+      <div id="tabPlayer" class="tab-content active">
+        <div class="section-title">角色與狀態</div>
+        <div id="roleInfo" class="player-card"></div>
+
+        <div class="section-title">食材庫存</div>
+        <div id="ingredients" class="tag-list"></div>
+
+        <div class="section-title">料理目標</div>
+        <div id="recipes"></div>
+      </div>
+
+      <div id="tabMission" class="tab-content">
+        <div class="section-title">地方任務</div>
+        <div id="missions"></div>
+
+        <div class="section-title">成就徽章</div>
+        <div id="achievements"></div>
+      </div>
+
+      <div id="tabRank" class="tab-content">
+        <div class="section-title">玩家排行榜</div>
+        <div id="playerList" class="player-list"></div>
+      </div>
+
+      <div id="tabLog" class="tab-content">
+        <div class="section-title">事件紀錄</div>
+        <div id="log" class="log-box"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="choiceModal" class="modal-bg">
+    <div class="modal">
+      <h2 id="choiceTitle">做出選擇</h2>
+      <div id="choiceIntro" class="card-info"></div>
+      <div id="choiceGrid" class="choice-grid"></div>
+    </div>
+  </div>
+
+  <div id="resultModal" class="modal-bg">
+    <div class="modal">
+      <h2>遊戲結束</h2>
+      <div id="winnerText" class="card-title" style="font-size:22px;"></div>
+      <div id="rankResult"></div>
+      <div class="modal-actions">
+        <button onclick="restartToSetup()">重新設定玩家</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="helpModal" class="modal-bg">
+    <div class="modal">
+      <h2>遊戲說明</h2>
+      <div class="help-content">
+        <h3>目標</h3>
+        <p>收集食材、完成料理、升級店面、解任務與成就。遊戲結束時總分最高者獲勝。</p>
+        <h3>更好玩的新增系統</h3>
+        <ul>
+          <li>料理連擊：連續做出料理會提高金幣與風味獎勵，空轉太久會下降。</li>
+          <li>二選一事件：事件格不再只有隨機好壞，你要在安全與高風險之間選。</li>
+          <li>流行趨勢：每 5 回合更換熱門地區與熱門食材，順勢做菜分數更高。</li>
+          <li>限時委託：全玩家競爭同一個短期目標，先完成的人拿額外獎勵。</li>
+          <li>擺攤搶客：花金幣挑戰其他玩家，成功偷人氣，失敗會幫對方炒熱話題。</li>
+        </ul>
+        <h3>分數公式</h3>
+        <div class="formula-box">總分 = 金幣 + 人氣 x 8 + 風味值 x 12 + 料理 x 115 + 任務 x 140 + 成就 x 70 + 連擊 x 25</div>
+      </div>
+      <div class="modal-actions">
+        <button onclick="closeModal('helpModal')">關閉說明</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cookbookModal" class="modal-bg">
+    <div class="modal">
+      <h2>料理圖鑑</h2>
+      <div id="cookbookContent"></div>
+      <div class="modal-actions">
+        <button onclick="closeModal('cookbookModal')">關閉圖鑑</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const roles = [
+      {
+        id: "cart",
+        name: "小餐車老闆",
+        icon: "🚚",
+        desc: "起始金幣高，升級與搶客更有餘裕。",
+        startMoney: 690,
+        startPopularity: 0,
+        startFlavor: 0,
+        passive: "起始金幣 +190；搶客費用 -20。",
+        skillName: "省錢採購",
+        skillDesc: "立即獲得金幣 +110，並抽 1 張食材。",
+        cooldown: 3,
+        skill: player => {
+          player.money += paceValue(110);
+          addRandomIngredient(player, 1);
+          addLog(`${player.name} 使用「省錢採購」，金幣 +${paceValue(110)} 並獲得 1 張食材。`);
+        }
+      },
+      {
+        id: "grandma",
+        name: "阿嬤傳人",
+        icon: "🥢",
+        desc: "擅長靠料理累積風味與連擊。",
+        startMoney: 520,
+        startPopularity: 0,
+        startFlavor: 3,
+        passive: "起始風味值 +3；完成料理時額外風味值 +1。",
+        skillName: "祖傳秘方",
+        skillDesc: "風味值 +4，料理連擊 +1。",
+        cooldown: 4,
+        skill: player => {
+          player.flavor += 4;
+          player.combo += 1;
+          addLog(`${player.name} 使用「祖傳秘方」，風味值 +4，料理連擊 +1。`);
+        }
+      },
+      {
+        id: "blogger",
+        name: "美食部落客",
+        icon: "📸",
+        desc: "人氣爆發快，事件與搶客更強。",
+        startMoney: 520,
+        startPopularity: 3,
+        startFlavor: 0,
+        passive: "起始人氣 +3；所有事件卡人氣獎勵額外 +1。",
+        skillName: "社群曝光",
+        skillDesc: "人氣 +4，並讓本回合搶客成功率提高。",
+        cooldown: 3,
+        skill: player => {
+          player.popularity += 4;
+          player.hypeBoost = true;
+          addLog(`${player.name} 使用「社群曝光」，人氣 +4，本回合搶客更容易成功。`);
+        }
+      },
+      {
+        id: "chef",
+        name: "夜市快炒師",
+        icon: "🍳",
+        desc: "食材與夜市收入穩定，適合快速做菜。",
+        startMoney: 540,
+        startPopularity: 0,
+        startFlavor: 0,
+        passive: "夜市收入 +50；製作夜市料理時額外人氣 +1。",
+        skillName: "快速備料",
+        skillDesc: "立即獲得 3 張隨機食材。",
+        cooldown: 3,
+        skill: player => {
+          addRandomIngredient(player, 3);
+          addLog(`${player.name} 使用「快速備料」，獲得 3 張食材。`);
+        }
+      },
+      {
+        id: "planner",
+        name: "精算店長",
+        icon: "📒",
+        desc: "少一點爆發，但任務與升級節奏很穩。",
+        startMoney: 560,
+        startPopularity: 1,
+        startFlavor: 1,
+        passive: "完成任務時額外金幣 +60；升級費用 -30。",
+        skillName: "成本試算",
+        skillDesc: "金幣 +60，並指定獲得目前最缺的料理食材 1 張。",
+        cooldown: 3,
+        skill: player => {
+          player.money += 60;
+          addNeededIngredient(player);
+          addLog(`${player.name} 使用「成本試算」，金幣 +60，並補到一項缺少食材。`);
+        }
+      }
+    ];
+
+    const boardTiles = [
+      { name: "起點餐車", icon: "🚚", type: "起點", desc: "通過或抵達可獲得營收。" },
+      { name: "宜蘭市場", icon: "🧅", type: "食材", desc: "取得地方食材。" },
+      { name: "花蓮小吃街", icon: "🎴", type: "事件", desc: "二選一人情味事件。" },
+      { name: "台東池上", icon: "🍱", type: "料理", desc: "取得食材與人氣。" },
+      { name: "屏東萬巒", icon: "🍖", type: "料理", desc: "取得食材與風味。" },
+      { name: "高雄夜市", icon: "🌃", type: "夜市", desc: "依店面等級獲得收入。" },
+      { name: "台南老街", icon: "🥣", type: "料理", desc: "地方料理靈感。" },
+      { name: "嘉義雞肉飯街", icon: "🍚", type: "料理", desc: "取得米食類食材。" },
+      { name: "雲林食材倉", icon: "📦", type: "食材", desc: "取得較多食材。" },
+      { name: "彰化肉圓攤", icon: "🥟", type: "料理", desc: "地方料理靈感。" },
+      { name: "苗栗客庄", icon: "🎴", type: "事件", desc: "二選一人情味事件。" },
+      { name: "新竹米粉巷", icon: "🍜", type: "食材", desc: "取得食材，米粉機率較高。" },
+      { name: "桃園大溪", icon: "🏠", type: "升級", desc: "升級時折扣。" },
+      { name: "台北巷口", icon: "🌃", type: "夜市", desc: "高人潮收入。" },
+      { name: "基隆廟口", icon: "🎴", type: "事件", desc: "二選一人情味事件。" },
+      { name: "美食節會場", icon: "🏆", type: "比賽", desc: "料理越多獎勵越高。" },
+      { name: "食材批發站", icon: "🧺", type: "食材", desc: "取得食材並可能補缺。" },
+      { name: "美食挑戰賽", icon: "🎲", type: "挑戰", desc: "高風險高報酬。" },
+      { name: "老顧客聚會", icon: "🫶", type: "事件", desc: "二選一人情味事件。" },
+      { name: "名店交流會", icon: "🏠", type: "升級", desc: "升級與人氣加成。" },
+      { name: "食材交換市集", icon: "🤝", type: "交換", desc: "用金幣換指定缺料。" },
+      { name: "快閃媒體日", icon: "📸", type: "機會", desc: "人氣或連擊機會。" },
+      { name: "深夜排隊潮", icon: "🌙", type: "夜市", desc: "高收入但可能消耗食材。" },
+      { name: "島味總決賽", icon: "🏁", type: "結算", desc: "獲得風味並檢查成就。" }
+    ];
+
+    const ingredientPool = [
+      "白飯", "雞肉", "油蔥", "豬肉", "醬油", "香料",
+      "牛肉", "薑絲", "高湯", "麵粉", "香菇", "三星蔥",
+      "油", "滷排骨", "配菜", "米粉", "貢丸", "花生粉",
+      "九層塔", "蝦仁", "蚵仔", "地瓜粉", "紅蔥頭", "酸菜"
+    ];
+
+    const recipeTemplates = [
+      { name: "嘉義雞肉飯", area: "嘉義", family: "米食", need: ["白飯", "雞肉", "油蔥"], money: 105, popularity: 2, flavor: 2 },
+      { name: "屏東萬巒豬腳", area: "屏東", family: "功夫菜", need: ["豬肉", "醬油", "香料"], money: 135, popularity: 3, flavor: 3 },
+      { name: "台南牛肉湯", area: "台南", family: "湯品", need: ["牛肉", "薑絲", "高湯"], money: 145, popularity: 3, flavor: 3 },
+      { name: "彰化肉圓", area: "彰化", family: "點心", need: ["地瓜粉", "豬肉", "香菇"], money: 125, popularity: 2, flavor: 2 },
+      { name: "宜蘭蔥油餅", area: "宜蘭", family: "點心", need: ["三星蔥", "麵粉", "油"], money: 95, popularity: 2, flavor: 2 },
+      { name: "台東池上便當", area: "台東", family: "米食", need: ["白飯", "滷排骨", "配菜"], money: 125, popularity: 2, flavor: 3 },
+      { name: "新竹米粉貢丸湯", area: "新竹", family: "湯品", need: ["米粉", "貢丸", "高湯"], money: 120, popularity: 2, flavor: 2 },
+      { name: "台南蝦仁飯", area: "台南", family: "米食", need: ["白飯", "蝦仁", "醬油"], money: 130, popularity: 2, flavor: 3 },
+      { name: "夜市鹽酥雞", area: "夜市", family: "炸物", need: ["雞肉", "九層塔", "油"], money: 115, popularity: 3, flavor: 2 },
+      { name: "大腸蚵仔麵線", area: "夜市", family: "湯品", need: ["蚵仔", "麵粉", "紅蔥頭"], money: 135, popularity: 3, flavor: 3 },
+      { name: "客家酸菜肉片", area: "苗栗", family: "功夫菜", need: ["酸菜", "豬肉", "香料"], money: 128, popularity: 2, flavor: 4 },
+      { name: "花生粉潤餅", area: "台北", family: "點心", need: ["花生粉", "配菜", "麵粉"], money: 110, popularity: 2, flavor: 2 }
+    ];
+
+    const missionTemplates = [
+      { name: "南台灣招牌", desc: "完成屏東萬巒豬腳與台南牛肉湯。", reward: "金幣 +190、風味值 +3", progress: p => Math.min(2, Number(hasRecipe(p, "屏東萬巒豬腳")) + Number(hasRecipe(p, "台南牛肉湯"))), target: 2, done: p => hasRecipe(p, "屏東萬巒豬腳") && hasRecipe(p, "台南牛肉湯"), give: p => { p.money += 190; p.flavor += 3; } },
+      { name: "米食達人", desc: "完成任 3 道米食料理。", reward: "人氣 +5、風味值 +2", progress: p => p.recipes.filter(r => r.completed && r.family === "米食").length, target: 3, done: p => p.recipes.filter(r => r.completed && r.family === "米食").length >= 3, give: p => { p.popularity += 5; p.flavor += 2; } },
+      { name: "夜市起家", desc: "店面等級達到 3。", reward: "金幣 +140、人氣 +3", progress: p => p.shopLevel, target: 3, done: p => p.shopLevel >= 3, give: p => { p.money += 140; p.popularity += 3; } },
+      { name: "料理收藏家", desc: "完成任 5 道料理。", reward: "風味值 +5、人氣 +5", progress: p => getCompletedCount(p), target: 5, done: p => getCompletedCount(p) >= 5, give: p => { p.flavor += 5; p.popularity += 5; } },
+      { name: "湯品暖心線", desc: "完成任 2 道湯品料理。", reward: "金幣 +100、風味值 +4", progress: p => p.recipes.filter(r => r.completed && r.family === "湯品").length, target: 2, done: p => p.recipes.filter(r => r.completed && r.family === "湯品").length >= 2, give: p => { p.money += 100; p.flavor += 4; } }
+    ];
+
+    const achievementTemplates = [
+      { name: "第一道招牌", desc: "完成第一道料理。", reward: "金幣 +55", progress: p => getCompletedCount(p), target: 1, done: p => getCompletedCount(p) >= 1, give: p => { p.money += 55; } },
+      { name: "人氣小店", desc: "人氣達到 12。", reward: "風味值 +2", progress: p => p.popularity, target: 12, done: p => p.popularity >= 12, give: p => { p.flavor += 2; } },
+      { name: "風味職人", desc: "風味值達到 18。", reward: "人氣 +3", progress: p => p.flavor, target: 18, done: p => p.flavor >= 18, give: p => { p.popularity += 3; } },
+      { name: "資金充足", desc: "金幣達到 1200。", reward: "人氣 +3、風味值 +2", progress: p => p.money, target: 1200, done: p => p.money >= 1200, give: p => { p.popularity += 3; p.flavor += 2; } },
+      { name: "食材囤貨王", desc: "同時擁有 9 張以上食材。", reward: "金幣 +90", progress: p => p.ingredients.length, target: 9, done: p => p.ingredients.length >= 9, give: p => { p.money += 90; } },
+      { name: "連擊上頭", desc: "料理連擊達到 4。", reward: "金幣 +120、人氣 +2", progress: p => p.combo, target: 4, done: p => p.combo >= 4, give: p => { p.money += 120; p.popularity += 2; } }
+    ];
+
+    const eventChoices = [
+      [
+        { title: "接受部落客採訪", desc: "人氣 +3；若你是美食部落客，再 +1。", effect: p => { p.popularity += rolePopularityBonus(p, 3); }, type: "good" },
+        { title: "專心備料不曝光", desc: "獲得 2 張食材，料理連擊 +1。", effect: p => { addRandomIngredient(p, 2); p.combo += 1; }, type: "good" }
+      ],
+      [
+        { title: "颱風天照常營業", desc: "擲挑戰骰，4 以上金幣 +220，否則金幣 -80。", effect: p => riskRoll(p, 4, () => { p.money += paceValue(220); }, () => { p.money -= 80; }), type: "warn" },
+        { title: "提前收攤保食材", desc: "金幣 +50，風味值 +1。", effect: p => { p.money += 50; p.flavor += 1; }, type: "good" }
+      ],
+      [
+        { title: "小農合作", desc: "獲得 1 張最缺食材與 1 張隨機食材。", effect: p => { addNeededIngredient(p); addRandomIngredient(p, 1); }, type: "good" },
+        { title: "低價大量採購", desc: "金幣 -70，獲得 3 張食材。", effect: p => { p.money -= 70; addRandomIngredient(p, 3); }, type: "warn" }
+      ],
+      [
+        { title: "參加料理直播", desc: "人氣 +2、風味值 +2；若本輪趨勢命中再金幣 +80。", effect: p => { p.popularity += rolePopularityBonus(p, 2); p.flavor += 2; if (hasTrendReady(p)) p.money += 80; }, type: "good" },
+        { title: "推出限量菜單", desc: "若可製作料理，立刻完成 1 道；否則獲得 1 張缺料。", effect: p => { if (!cookOne(p, true)) addNeededIngredient(p); }, type: "good" }
+      ],
+      [
+        { title: "裝潢換招牌", desc: "金幣 -90，人氣 +4，店面等級 3 時額外風味 +2。", effect: p => { p.money -= 90; p.popularity += 4; if (p.shopLevel >= 3) p.flavor += 2; }, type: "warn" },
+        { title: "做熟客口碑", desc: "風味值 +2、金幣 +60。", effect: p => { p.flavor += 2; p.money += 60; }, type: "good" }
+      ]
+    ];
+
+    const dailyTasks = [
+      { name: "快手出餐", desc: "在本委託期間完成 2 道料理。", target: 2, metric: p => p.dailyCooked, reward: p => { p.money += 180; p.popularity += 3; }, rewardText: "金幣 +180、人氣 +3" },
+      { name: "人氣排隊潮", desc: "人氣提升 5 點。", target: 5, metric: p => p.dailyPopularity, reward: p => { p.flavor += 4; p.money += 90; }, rewardText: "風味值 +4、金幣 +90" },
+      { name: "備料衝刺", desc: "取得 6 張食材。", target: 6, metric: p => p.dailyIngredients, reward: p => { p.money += 120; p.combo += 1; }, rewardText: "金幣 +120、連擊 +1" },
+      { name: "夜市淘金", desc: "靠夜市或機會格獲得 240 金幣。", target: 240, metric: p => p.dailyMarketMoney, reward: p => { p.popularity += 4; p.flavor += 2; }, rewardText: "人氣 +4、風味值 +2" }
+    ];
+
+    const diceFaces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+    const saveKey = "island-tycoon-addictive-save-v1";
+
+    let game = freshGameState();
+    let pendingChoice = null;
+    let audioCtx = null;
+
+    function freshGameState() {
+      return {
+        players: [],
+        currentPlayerIndex: 0,
+        round: 1,
+        maxRound: 28,
+        pace: "normal",
+        sound: true,
+        dice: "-",
+        hasRolledThisTurn: false,
+        gameOver: false,
+        lastLandedPosition: null,
+        isRolling: false,
+        log: [],
+        trend: null,
+        daily: null,
+        completedDaily: null
+      };
+    }
+
+    function renderNameInputs() {
+      const count = Number(document.getElementById("playerCount").value);
+      const box = document.getElementById("nameInputs");
+      box.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        const card = document.createElement("div");
+        card.className = "setup-player-card";
+        card.innerHTML = `
+          <label for="playerName${i}">玩家 ${i + 1} 名稱</label>
+          <input id="playerName${i}" value="玩家 ${i + 1}" maxlength="8" />
+          <label for="playerRole${i}">角色</label>
+          <select id="playerRole${i}">
+            ${roles.map((role, idx) => `<option value="${idx}" ${i === idx ? "selected" : ""}>${role.icon} ${role.name}｜${role.desc}</option>`).join("")}
+          </select>
+        `;
+        box.appendChild(card);
+      }
+      document.getElementById("continueBtn").style.display = localStorage.getItem(saveKey) ? "inline-block" : "none";
+    }
+
+    function startGame() {
+      const count = Number(document.getElementById("playerCount").value);
+      game = freshGameState();
+      game.maxRound = Number(document.getElementById("maxRound").value);
+      game.pace = document.getElementById("gamePace").value;
+      game.sound = document.getElementById("soundToggle").value === "on";
+      for (let i = 0; i < count; i++) {
+        const inputName = document.getElementById(`playerName${i}`).value.trim();
+        const roleIndex = Number(document.getElementById(`playerRole${i}`).value);
+        game.players.push(createPlayer(inputName || `玩家 ${i + 1}`, roles[roleIndex]));
+      }
+      rollNewTrend();
+      rollNewDaily();
+      document.getElementById("setup").style.display = "none";
+      document.getElementById("gameArea").style.display = "grid";
+      document.getElementById("resultModal").style.display = "none";
+      setTurnButtons();
+      addLog("遊戲開始！流行趨勢與限時委託已刷新。");
+      addLog(game.maxRound === 0 ? `本局採用無上限自由遊玩模式。` : `本局總回合數為 ${game.maxRound} 回合。`);
+      renderAll();
+      saveGame(false);
+    }
+
+    function createPlayer(name, role) {
+      return {
+        name,
+        roleId: role.id,
+        role,
+        icon: role.icon,
+        position: 0,
+        money: role.startMoney,
+        popularity: role.startPopularity,
+        flavor: role.startFlavor,
+        shopLevel: 1,
+        ingredients: [],
+        recipes: recipeTemplates.map(recipe => ({ ...recipe, need: [...recipe.need], completed: false })),
+        missions: missionTemplates.map(m => ({ ...m, completed: false })),
+        achievements: achievementTemplates.map(a => ({ ...a, completed: false })),
+        skillLastUsedRound: -999,
+        combo: 0,
+        turnsWithoutCooking: 0,
+        dailyCooked: 0,
+        dailyPopularity: 0,
+        dailyIngredients: 0,
+        dailyMarketMoney: 0,
+        stealUsedThisTurn: false,
+        hypeBoost: false
+      };
+    }
+
+    function currentPlayer() {
+      return game.players[game.currentPlayerIndex];
+    }
+
+    function paceValue(value) {
+      if (game.pace === "wild") return Math.round(value * 1.22);
+      if (game.pace === "tight") return Math.round(value * 0.86);
+      return value;
+    }
+
+    function rolePopularityBonus(player, base) {
+      return player.role.id === "blogger" ? base + 1 : base;
+    }
+
+    function hasRecipe(player, recipeName) {
+      return player.recipes.some(recipe => recipe.name === recipeName && recipe.completed);
+    }
+
+    function getCompletedCount(player) {
+      return player.recipes.filter(recipe => recipe.completed).length;
+    }
+
+    function comboMultiplier(player) {
+      return 1 + Math.min(player.combo, 6) * 0.12;
+    }
+
+    function rollDice() {
+      if (game.gameOver || game.hasRolledThisTurn || game.isRolling || pendingChoice) return;
+      const player = currentPlayer();
+      game.isRolling = true;
+      setTurnButtons();
+      const diceBox = document.getElementById("dice");
+      diceBox.classList.add("dice-rolling");
+      playTone(360, 0.05, "square");
+
+      let ticks = 0;
+      const rollingTimer = setInterval(() => {
+        const temp = Math.floor(Math.random() * 6) + 1;
+        game.dice = diceFaces[temp - 1];
+        diceBox.textContent = game.dice;
+        ticks++;
+        if (ticks >= 13) {
+          clearInterval(rollingTimer);
+          const dice = Math.floor(Math.random() * 6) + 1;
+          const oldPosition = player.position;
+          game.dice = `${diceFaces[dice - 1]} ${dice}`;
+          game.hasRolledThisTurn = true;
+          game.isRolling = false;
+          player.position = (player.position + dice) % boardTiles.length;
+          game.lastLandedPosition = player.position;
+          if (oldPosition + dice >= boardTiles.length) {
+            const income = paceValue(120);
+            player.money += income;
+            addLog(`${player.name} 經過起點，獲得巡迴營收金幣 +${income}。`);
+          }
+          diceBox.textContent = game.dice;
+          diceBox.classList.remove("dice-rolling");
+          addLog(`${player.icon} ${player.name} 擲出 ${dice} 點，來到「${boardTiles[player.position].name}」。`);
+          showToast(`${player.icon} ${player.name} 擲出 ${dice} 點！`, "good");
+          playTone(520, 0.08, "triangle");
+          handleTileEffect(player, boardTiles[player.position]);
+          normalizePlayer(player);
+          checkRewards(player);
+          setTurnButtons();
+          renderAll();
+          bumpStats();
+          saveGame(false);
+        }
+      }, 64);
+    }
+
+    function handleTileEffect(player, tile) {
+      switch (tile.type) {
+        case "食材":
+          addRandomIngredient(player, tile.name.includes("批發") ? 3 : 2);
+          if (tile.name.includes("批發")) addNeededIngredient(player);
+          if (tile.name.includes("米粉")) addSpecificIngredient(player, "米粉");
+          break;
+        case "事件":
+          drawChoiceEvent(player);
+          break;
+        case "夜市":
+          nightMarketIncome(player, tile.name.includes("深夜"));
+          break;
+        case "料理":
+          addRandomIngredient(player, 1);
+          player.popularity += rolePopularityBonus(player, 1);
+          player.dailyPopularity += rolePopularityBonus(player, 1);
+          if (tile.name.includes("屏東")) player.flavor += 1;
+          if (tile.name.includes("嘉義")) addSpecificIngredient(player, "白飯");
+          addLog(`${player.name} 在「${tile.name}」交流試吃，獲得食材與人氣。`);
+          break;
+        case "升級":
+          player.upgradeDiscount = tile.name.includes("桃園") ? 60 : 40;
+          addLog(`${player.name} 來到「${tile.name}」，本回合升級可折扣 ${player.upgradeDiscount} 金幣。`);
+          break;
+        case "比賽":
+          foodFestival(player);
+          break;
+        case "挑戰":
+          challengeTile(player);
+          break;
+        case "交換":
+          exchangeMarket(player);
+          break;
+        case "機會":
+          mediaChance(player);
+          break;
+        case "結算":
+          player.flavor += 2;
+          player.combo += 1;
+          addLog(`${player.name} 來到島味總決賽，風味值 +2、料理連擊 +1。`);
+          break;
+        case "起點":
+          player.money += paceValue(120);
+          addLog(`${player.name} 回到起點餐車，獲得基本營收金幣 +${paceValue(120)}。`);
+          break;
+      }
+    }
+
+    function addRandomIngredient(player, count) {
+      for (let i = 0; i < count; i++) {
+        const item = ingredientPool[Math.floor(Math.random() * ingredientPool.length)];
+        player.ingredients.push(item);
+        player.dailyIngredients += 1;
+        addLog(`${player.name} 獲得食材：${item}`);
+      }
+      checkDaily(player);
+    }
+
+    function addSpecificIngredient(player, item) {
+      player.ingredients.push(item);
+      player.dailyIngredients += 1;
+      addLog(`${player.name} 額外獲得食材：${item}`);
+      checkDaily(player);
+    }
+
+    function addNeededIngredient(player) {
+      const missing = [];
+      player.recipes.filter(recipe => !recipe.completed).forEach(recipe => {
+        recipe.need.forEach(item => {
+          if (!player.ingredients.includes(item)) missing.push(item);
+        });
+      });
+      const item = missing.length ? missing[Math.floor(Math.random() * missing.length)] : ingredientPool[Math.floor(Math.random() * ingredientPool.length)];
+      addSpecificIngredient(player, item);
+    }
+
+    function removeRandomIngredient(player) {
+      if (player.ingredients.length === 0) {
+        addLog(`${player.name} 沒有食材可以失去。`);
+        return null;
+      }
+      const index = Math.floor(Math.random() * player.ingredients.length);
+      const removed = player.ingredients.splice(index, 1)[0];
+      addLog(`${player.name} 失去食材：${removed}`);
+      return removed;
+    }
+
+    function drawChoiceEvent(player) {
+      const pair = eventChoices[Math.floor(Math.random() * eventChoices.length)];
+      pendingChoice = { playerIndex: game.currentPlayerIndex, pair };
+      document.getElementById("choiceTitle").textContent = "人情味事件：你要怎麼做？";
+      document.getElementById("choiceIntro").textContent = `${player.icon} ${player.name} 抽到事件。選一張卡結算效果。`;
+      const grid = document.getElementById("choiceGrid");
+      grid.innerHTML = "";
+      pair.forEach((choice, index) => {
+        const card = document.createElement("div");
+        card.className = "choice-card";
+        card.innerHTML = `
+          <strong>${choice.title}</strong>
+          <div class="card-info">${choice.desc}</div>
+          <div class="modal-actions"><button class="${choice.type === "warn" ? "purple" : "success"}" onclick="resolveChoice(${index})">選這張</button></div>
+        `;
+        grid.appendChild(card);
+      });
+      document.getElementById("choiceModal").style.display = "flex";
+      setTurnButtons();
+    }
+
+    function resolveChoice(index) {
+      if (!pendingChoice) return;
+      const player = game.players[pendingChoice.playerIndex];
+      const choice = pendingChoice.pair[index];
+      addLog(`${player.name} 選擇事件：「${choice.title}」。`);
+      choice.effect(player);
+      pendingChoice = null;
+      closeModal("choiceModal");
+      normalizePlayer(player);
+      checkRewards(player);
+      checkDaily(player);
+      setTurnButtons();
+      renderAll();
+      bumpStats();
+      showToast(`事件結算：${choice.title}`, choice.type);
+      saveGame(false);
+    }
+
+    function riskRoll(player, pass, success, fail) {
+      const roll = Math.floor(Math.random() * 6) + 1;
+      if (roll >= pass) {
+        success();
+        addLog(`${player.name} 挑戰骰 ${roll} 點，成功！`);
+      } else {
+        fail();
+        addLog(`${player.name} 挑戰骰 ${roll} 點，失敗。`);
+      }
+    }
+
+    function nightMarketIncome(player, deepNight = false) {
+      let income = paceValue(90 * player.shopLevel + player.popularity * 4);
+      if (player.role.id === "chef") income += 50;
+      if (deepNight) income += 75;
+      player.money += income;
+      player.popularity += rolePopularityBonus(player, 1);
+      player.dailyPopularity += rolePopularityBonus(player, 1);
+      player.dailyMarketMoney += income;
+      if (deepNight && player.ingredients.length > 0 && Math.random() < 0.45) removeRandomIngredient(player);
+      addLog(`${player.name} 夜市擺攤成功，金幣 +${income}，人氣增加。`);
+      checkDaily(player);
+    }
+
+    function foodFestival(player) {
+      const completedCount = getCompletedCount(player);
+      if (completedCount === 0) {
+        addLog(`${player.name} 參加美食節，但尚未完成料理，只獲得參賽人氣 +1。`);
+        player.popularity += rolePopularityBonus(player, 1);
+        player.dailyPopularity += rolePopularityBonus(player, 1);
+        return;
+      }
+      const bonusFlavor = completedCount * 2 + Math.floor(player.combo / 2);
+      const bonusMoney = paceValue(completedCount * 60);
+      player.flavor += bonusFlavor;
+      player.money += bonusMoney;
+      player.dailyMarketMoney += bonusMoney;
+      addLog(`${player.name} 美食節表現亮眼！風味值 +${bonusFlavor}，金幣 +${bonusMoney}。`);
+      checkDaily(player);
+    }
+
+    function challengeTile(player) {
+      const roll = Math.floor(Math.random() * 6) + 1;
+      const successLine = player.combo >= 2 ? 3 : 4;
+      if (roll >= successLine) {
+        const reward = paceValue(roll * 45);
+        player.money += reward;
+        player.popularity += rolePopularityBonus(player, 1);
+        player.dailyMarketMoney += reward;
+        player.dailyPopularity += rolePopularityBonus(player, 1);
+        player.combo += 1;
+        addLog(`${player.name} 挑戰成功！挑戰骰 ${roll} 點，金幣 +${reward}，連擊 +1。`);
+      } else {
+        player.money -= 55;
+        player.combo = Math.max(0, player.combo - 1);
+        addLog(`${player.name} 挑戰失敗！挑戰骰 ${roll} 點，金幣 -55，連擊下降。`);
+      }
+      checkDaily(player);
+    }
+
+    function exchangeMarket(player) {
+      const cost = player.role.id === "cart" ? 50 : 70;
+      if (player.money >= cost) {
+        player.money -= cost;
+        addNeededIngredient(player);
+        addLog(`${player.name} 在食材交換市集花費 ${cost} 金幣，換到目前缺料。`);
+      } else {
+        addLog(`${player.name} 金幣不足，無法交換食材。`);
+      }
+    }
+
+    function mediaChance(player) {
+      if (hasTrendReady(player)) {
+        player.popularity += rolePopularityBonus(player, 4);
+        player.dailyPopularity += rolePopularityBonus(player, 4);
+        player.combo += 1;
+        addLog(`${player.name} 抓住流行趨勢，媒體日人氣大漲，連擊 +1！`);
+      } else {
+        player.popularity += rolePopularityBonus(player, 2);
+        player.dailyPopularity += rolePopularityBonus(player, 2);
+        addNeededIngredient(player);
+        addLog(`${player.name} 在媒體日獲得曝光，人氣 +2 並補到缺料。`);
+      }
+      checkDaily(player);
+    }
+
+    function tryCook() {
+      if (game.gameOver || pendingChoice) return;
+      const player = currentPlayer();
+      if (cookOne(player, false)) {
+        checkRewards(player);
+        checkDaily(player);
+        renderAll();
+        bumpStats();
+        saveGame(false);
+      } else {
+        addLog(`${player.name} 目前食材不足，無法完成新的料理。`);
+        showToast("食材還差一點，去市場或交換市集補貨。", "warn");
+        renderAll();
+      }
+    }
+
+    function cookOne(player, fromEvent) {
+      const recipe = findCookableRecipe(player);
+      if (!recipe) return false;
+      recipe.need.forEach(needItem => {
+        const index = player.ingredients.indexOf(needItem);
+        if (index !== -1) player.ingredients.splice(index, 1);
+      });
+      recipe.completed = true;
+      player.turnsWithoutCooking = 0;
+      player.combo += 1;
+      player.dailyCooked += 1;
+
+      const trendBonus = recipe.area === game.trend.area || recipe.need.includes(game.trend.ingredient);
+      const multiplier = comboMultiplier(player);
+      const moneyGain = Math.round(paceValue(recipe.money) * multiplier) + (trendBonus ? 90 : 0);
+      const popularityGain = recipe.popularity + (trendBonus ? 1 : 0) + (player.role.id === "chef" && recipe.area === "夜市" ? 1 : 0);
+      const flavorGain = recipe.flavor + (player.role.id === "grandma" ? 1 : 0) + (trendBonus ? 1 : 0);
+
+      player.money += moneyGain;
+      player.popularity += popularityGain;
+      player.flavor += flavorGain;
+      player.dailyPopularity += popularityGain;
+      if (player.role.id === "planner") player.money += 20;
+
+      const source = fromEvent ? "事件觸發完成料理" : "完成料理";
+      addLog(`${player.icon} ${player.name} ${source}：${recipe.name}！金幣 +${moneyGain}、人氣 +${popularityGain}、風味 +${flavorGain}${trendBonus ? "，命中流行趨勢" : ""}。`);
+      showToast(`🍳 ${player.name} 完成：${recipe.name}<br>連擊 x${comboMultiplier(player).toFixed(1)}`, "good");
+      showFloatingReward(`連擊 x${comboMultiplier(player).toFixed(1)}`);
+      playTone(700, 0.12, "triangle");
+      return true;
+    }
+
+    function findCookableRecipe(player) {
+      const cookable = player.recipes.filter(recipe => !recipe.completed && recipe.need.every(item => player.ingredients.includes(item)));
+      if (!cookable.length) return null;
+      const trendMatch = cookable.find(recipe => recipe.area === game.trend.area || recipe.need.includes(game.trend.ingredient));
+      return trendMatch || cookable[0];
+    }
+
+    function upgradeShop() {
+      if (game.gameOver || pendingChoice) return;
+      const player = currentPlayer();
+      if (player.shopLevel >= 4) {
+        addLog(`${player.name} 的店面已經升到最高等級。`);
+        return;
+      }
+      let cost = player.shopLevel * 230;
+      if (player.role.id === "planner") cost -= 30;
+      if (player.upgradeDiscount) cost -= player.upgradeDiscount;
+      cost = Math.max(120, cost);
+      if (player.money < cost) {
+        addLog(`${player.name} 升級失敗：需要 ${cost} 金幣，目前金幣不足。`);
+        showToast(`升級需要 ${cost} 金幣。`, "warn");
+        return;
+      }
+      player.money -= cost;
+      player.shopLevel++;
+      const popGain = rolePopularityBonus(player, 2);
+      player.popularity += popGain;
+      player.dailyPopularity += popGain;
+      player.upgradeDiscount = 0;
+      addLog(`${player.icon} ${player.name} 店面升級成功！目前等級 ${player.shopLevel}，人氣 +${popGain}。`);
+      showToast(`🏠 ${player.name} 店面升級到 ${player.shopLevel} 級！`, "good");
+      showFloatingReward("店面升級！");
+      playTone(620, 0.1, "sine");
+      checkRewards(player);
+      checkDaily(player);
+      renderAll();
+      saveGame(false);
+    }
+
+    function useSpecialSkill() {
+      if (game.gameOver || pendingChoice) return;
+      const player = currentPlayer();
+      const wait = player.role.cooldown - (game.round - player.skillLastUsedRound);
+      if (wait > 0) {
+        addLog(`${player.name} 的角色技能還在冷卻中，還需 ${wait} 回合。`);
+        showToast(`技能冷卻中：還需 ${wait} 回合。`, "warn");
+        renderAll();
+        return;
+      }
+      player.role.skill(player);
+      player.skillLastUsedRound = game.round;
+      normalizePlayer(player);
+      checkRewards(player);
+      checkDaily(player);
+      renderAll();
+      bumpStats();
+      playTone(780, 0.09, "sawtooth");
+      saveGame(false);
+    }
+
+    function stealCustomers() {
+      if (game.gameOver || pendingChoice) return;
+      const player = currentPlayer();
+      if (game.players.length < 2 || player.stealUsedThisTurn) {
+        addLog(`${player.name} 本回合已經搶客過了。`);
+        return;
+      }
+      const cost = player.role.id === "cart" ? 50 : 70;
+      if (player.money < cost) {
+        addLog(`${player.name} 金幣不足，無法擺攤搶客。`);
+        showToast(`擺攤搶客需要 ${cost} 金幣。`, "warn");
+        return;
+      }
+      const targets = game.players.filter(p => p !== player).sort((a, b) => calculateScore(b) - calculateScore(a));
+      const target = targets[0];
+      player.money -= cost;
+      player.stealUsedThisTurn = true;
+      const baseChance = 0.48 + player.shopLevel * 0.08 + (player.hypeBoost ? 0.18 : 0) - target.shopLevel * 0.05;
+      if (Math.random() < Math.min(0.82, baseChance)) {
+        const steal = Math.min(target.popularity, 2 + (player.role.id === "blogger" ? 1 : 0));
+        target.popularity -= steal;
+        player.popularity += steal + 1;
+        player.dailyPopularity += steal + 1;
+        player.combo += 1;
+        addLog(`${player.name} 在 ${target.name} 旁邊擺攤搶客成功，人氣 +${steal + 1}，${target.name} 人氣 -${steal}。`);
+        showToast(`搶客成功！${player.name} 話題度上升。`, "good");
+      } else {
+        target.popularity += 1;
+        target.dailyPopularity += 1;
+        player.combo = Math.max(0, player.combo - 1);
+        addLog(`${player.name} 搶客失敗，反而幫 ${target.name} 炒熱話題，對方人氣 +1。`);
+        showToast("搶客失敗，競爭對手獲得曝光。", "warn");
+      }
+      player.hypeBoost = false;
+      normalizePlayer(player);
+      normalizePlayer(target);
+      checkRewards(player);
+      checkRewards(target);
+      checkDaily(player);
+      checkDaily(target);
+      renderAll();
+      saveGame(false);
+    }
+
+    function checkRewards(player) {
+      player.missions.forEach(mission => {
+        if (!mission.completed && mission.done(player)) {
+          mission.completed = true;
+          mission.give(player);
+          if (player.role.id === "planner") player.money += 60;
+          addLog(`🎯 ${player.name} 完成地方任務「${mission.name}」！獎勵：${mission.reward}。`);
+          showToast(`🎯 任務完成：${mission.name}<br>${mission.reward}`, "good");
+        }
+      });
+      player.achievements.forEach(achievement => {
+        if (!achievement.completed && achievement.done(player)) {
+          achievement.completed = true;
+          achievement.give(player);
+          addLog(`🏅 ${player.name} 解鎖成就「${achievement.name}」！獎勵：${achievement.reward}。`);
+          showToast(`🏅 解鎖成就：${achievement.name}<br>${achievement.reward}`, "good");
+        }
+      });
+      normalizePlayer(player);
+    }
+
+    function checkDaily(player) {
+      if (!game.daily || game.completedDaily) return;
+      const progress = game.daily.metric(player);
+      if (progress >= game.daily.target) {
+        game.completedDaily = player.name;
+        game.daily.reward(player);
+        addLog(`⚡ ${player.name} 率先完成限時委託「${game.daily.name}」！獎勵：${game.daily.rewardText}。`);
+        showToast(`⚡ 限時委託完成：${game.daily.name}<br>${game.daily.rewardText}`, "good");
+        normalizePlayer(player);
+      }
+    }
+
+    function endTurn() {
+      if (game.gameOver || !game.hasRolledThisTurn || pendingChoice) return;
+      const oldPlayer = currentPlayer();
+      oldPlayer.turnsWithoutCooking++;
+      oldPlayer.stealUsedThisTurn = false;
+      oldPlayer.hypeBoost = false;
+      oldPlayer.upgradeDiscount = 0;
+      if (oldPlayer.turnsWithoutCooking >= 3 && oldPlayer.combo > 0) {
+        oldPlayer.combo--;
+        oldPlayer.turnsWithoutCooking = 0;
+        addLog(`${oldPlayer.name} 太久沒有出新菜，料理連擊下降 1。`);
+      }
+      checkRewards(oldPlayer);
+      addLog(`${oldPlayer.name} 結束回合。`);
+      game.currentPlayerIndex++;
+      if (game.currentPlayerIndex >= game.players.length) {
+        game.currentPlayerIndex = 0;
+        game.round++;
+        addLog(`第 ${game.round} 回合開始。`);
+        if ((game.round - 1) % 5 === 0) rollNewTrend();
+        if ((game.round - 1) % 4 === 0) rollNewDaily();
+      }
+      if (game.maxRound !== 0 && game.round > game.maxRound) {
+        endGame();
+        return;
+      }
+      game.dice = "-";
+      game.lastLandedPosition = null;
+      game.hasRolledThisTurn = false;
+      setTurnButtons();
+      renderAll();
+      saveGame(false);
+    }
+
+    function rollNewTrend() {
+      const area = recipeTemplates[Math.floor(Math.random() * recipeTemplates.length)].area;
+      const ingredient = ingredientPool[Math.floor(Math.random() * ingredientPool.length)];
+      game.trend = { area, ingredient };
+      addLog(`🔥 流行趨勢更新：${area}料理與「${ingredient}」成為熱門關鍵。`);
+    }
+
+    function rollNewDaily() {
+      game.daily = dailyTasks[Math.floor(Math.random() * dailyTasks.length)];
+      game.completedDaily = null;
+      game.players.forEach(player => {
+        player.dailyCooked = 0;
+        player.dailyPopularity = 0;
+        player.dailyIngredients = 0;
+        player.dailyMarketMoney = 0;
+      });
+      addLog(`⚡ 限時委託更新：「${game.daily.name}」${game.daily.desc}`);
+    }
+
+    function hasTrendReady(player) {
+      return player.recipes.some(recipe => !recipe.completed && recipe.need.every(item => player.ingredients.includes(item)) && (recipe.area === game.trend.area || recipe.need.includes(game.trend.ingredient)));
+    }
+
+    function calculateScore(player) {
+      const completedCount = getCompletedCount(player);
+      const missionCount = player.missions.filter(m => m.completed).length;
+      const achievementCount = player.achievements.filter(a => a.completed).length;
+      return player.money + player.popularity * 8 + player.flavor * 12 + completedCount * 115 + missionCount * 140 + achievementCount * 70 + player.combo * 25;
+    }
+
+    function endGame() {
+      game.gameOver = true;
+      setTurnButtons();
+      const ranking = [...game.players].sort((a, b) => calculateScore(b) - calculateScore(a));
+      const winner = ranking[0];
+      document.getElementById("winnerText").textContent = `勝利者：${winner.icon} ${winner.name}，總分 ${calculateScore(winner)}！`;
+      let html = `<table class="rank-table"><thead><tr><th>名次</th><th>玩家</th><th>角色</th><th>金幣</th><th>人氣</th><th>風味</th><th>料理</th><th>任務</th><th>成就</th><th>連擊</th><th>總分</th></tr></thead><tbody>`;
+      ranking.forEach((p, index) => {
+        html += `<tr><td>${index + 1}</td><td>${p.icon} ${p.name}</td><td>${p.role.name}</td><td>${p.money}</td><td>${p.popularity}</td><td>${p.flavor}</td><td>${getCompletedCount(p)}</td><td>${p.missions.filter(m => m.completed).length}</td><td>${p.achievements.filter(a => a.completed).length}</td><td>${p.combo}</td><td><strong>${calculateScore(p)}</strong></td></tr>`;
+      });
+      html += `</tbody></table><p class="card-info">總分 = 金幣 + 人氣 x 8 + 風味值 x 12 + 料理 x 115 + 任務 x 140 + 成就 x 70 + 連擊 x 25</p>`;
+      document.getElementById("rankResult").innerHTML = html;
+      document.getElementById("resultModal").style.display = "flex";
+      localStorage.removeItem(saveKey);
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-content").forEach(tab => tab.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(button => button.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function renderBoard() {
+      const board = document.getElementById("board");
+      board.innerHTML = "";
+      boardTiles.forEach((tile, index) => {
+        const playersHere = game.players.filter(player => player.position === index);
+        const active = currentPlayer() && currentPlayer().position === index;
+        const justLanded = game.lastLandedPosition === index;
+        const div = document.createElement("div");
+        div.className = `tile tile-type-${tile.type}` + (active ? " active-tile" : "") + (justLanded ? " just-landed" : "");
+        const playerIcons = playersHere.map(player => `<span class="mini-player ${justLanded && player === currentPlayer() ? "move-pop" : ""}" title="${player.name}">${player.icon}</span>`).join("");
+        div.innerHTML = `
+          <div class="tile-number">${index + 1}</div>
+          <div class="tile-icon">${tile.icon}</div>
+          <div class="tile-name">${tile.name}</div>
+          <div class="tile-type">${tile.type}</div>
+          <div class="tile-desc">${tile.desc}</div>
+          <div class="players-on-tile">${playerIcons}</div>
+        `;
+        board.appendChild(div);
+      });
+    }
+
+    function renderStats() {
+      const player = currentPlayer();
+      if (!player) return;
+      document.getElementById("turnName").textContent = `目前輪到：${player.icon} ${player.name}`;
+      document.getElementById("turnNote").textContent = game.hasRolledThisTurn ? "已移動，可做料理、升級、搶客或使用角色技能。完成後請結束回合。" : "請先擲骰。事件格會要求你做二選一決策。";
+      document.getElementById("round").textContent = game.maxRound === 0 ? `${game.round} / 無上限` : `${game.round} / ${game.maxRound}`;
+      document.getElementById("position").textContent = boardTiles[player.position].name;
+      document.getElementById("dice").textContent = game.dice;
+      document.getElementById("combo").textContent = `x${comboMultiplier(player).toFixed(1)}`;
+      document.getElementById("comboHint").textContent = player.combo > 0 ? `目前連擊 ${player.combo}，料理金幣加成中。` : "完成料理可提升連擊。";
+      document.getElementById("money").textContent = player.money;
+      document.getElementById("popularity").textContent = player.popularity;
+      document.getElementById("flavor").textContent = player.flavor;
+      document.getElementById("shopLevel").textContent = player.shopLevel;
+      document.getElementById("cookCount").textContent = getCompletedCount(player);
+      document.getElementById("score").textContent = calculateScore(player);
+      document.getElementById("trendInfo").textContent = `熱門地區：${game.trend.area}｜熱門食材：${game.trend.ingredient}。命中趨勢完成料理可拿額外獎勵。`;
+      const dailyProgress = game.completedDaily ? `已由 ${game.completedDaily} 完成。` : `${game.daily.desc} 目前進度：${game.daily.metric(player)} / ${game.daily.target}。`;
+      document.getElementById("dailyInfo").textContent = `${game.daily.name}｜${dailyProgress} 獎勵：${game.daily.rewardText}`;
+      const wait = player.role.cooldown - (game.round - player.skillLastUsedRound);
+      document.getElementById("roleInfo").innerHTML = `
+        <div class="player-card-top">
+          <div class="player-name">${player.icon} ${player.role.name}</div>
+          <div class="player-score">${calculateScore(player)} 分</div>
+        </div>
+        <div class="player-detail">
+          ${player.role.desc}<br>
+          被動能力：${player.role.passive}<br>
+          角色技能：${player.role.skillName}｜${player.role.skillDesc}<br>
+          技能狀態：${wait > 0 ? `冷卻中，還需 ${wait} 回合` : "可使用"}<br>
+          料理連擊：${player.combo}｜本回合搶客：${player.stealUsedThisTurn ? "已使用" : "可使用"}
+        </div>
+      `;
+    }
+
+    function renderIngredients() {
+      const player = currentPlayer();
+      const box = document.getElementById("ingredients");
+      box.innerHTML = "";
+      if (!player || player.ingredients.length === 0) {
+        box.innerHTML = `<span class="tag">目前沒有食材</span>`;
+        return;
+      }
+      const counts = {};
+      player.ingredients.forEach(item => counts[item] = (counts[item] || 0) + 1);
+      Object.keys(counts).sort().forEach(item => {
+        const span = document.createElement("span");
+        const hot = item === game.trend.ingredient;
+        span.className = `tag ${hot ? "green" : ""}`;
+        span.textContent = counts[item] > 1 ? `${item} x${counts[item]}` : item;
+        box.appendChild(span);
+      });
+    }
+
+    function renderRecipes() {
+      const player = currentPlayer();
+      const box = document.getElementById("recipes");
+      box.innerHTML = "";
+      if (!player) return;
+      player.recipes.forEach(recipe => {
+        const missing = recipe.need.filter(item => !player.ingredients.includes(item));
+        const trend = recipe.area === game.trend.area || recipe.need.includes(game.trend.ingredient);
+        const div = document.createElement("div");
+        div.className = "recipe-card" + (recipe.completed ? " completed" : (missing.length === 0 ? " ready" : ""));
+        div.innerHTML = `
+          <div class="recipe-title">${recipe.completed ? "✅" : missing.length === 0 ? "🔥" : "🍳"} ${recipe.name} ${trend ? "｜趨勢" : ""}</div>
+          <div class="recipe-info">
+            地區：${recipe.area}｜類型：${recipe.family}<br>
+            需要食材：${recipe.need.join("、")}<br>
+            ${recipe.completed ? "狀態：已完成" : missing.length === 0 ? "狀態：食材已齊，可以製作！" : `缺少：${missing.join("、")}`}<br>
+            基礎獎勵：金幣 +${recipe.money}、人氣 +${recipe.popularity}、風味值 +${recipe.flavor}
+          </div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function renderMissions() {
+      const player = currentPlayer();
+      const box = document.getElementById("missions");
+      box.innerHTML = "";
+      player.missions.forEach(mission => box.appendChild(renderProgressCard(mission, player, "mission")));
+    }
+
+    function renderAchievements() {
+      const player = currentPlayer();
+      const box = document.getElementById("achievements");
+      box.innerHTML = "";
+      player.achievements.forEach(achievement => box.appendChild(renderProgressCard(achievement, player, "achievement")));
+    }
+
+    function renderProgressCard(item, player, kind) {
+      const current = Math.min(item.progress(player), item.target);
+      const percent = Math.min(100, Math.round(current / item.target * 100));
+      const div = document.createElement("div");
+      div.className = `${kind}-card` + (item.completed ? " completed" : "");
+      div.innerHTML = `
+        <div class="${kind}-title">${item.completed ? (kind === "mission" ? "✅" : "🏅") : (kind === "mission" ? "🎯" : "🔒")} ${item.name}</div>
+        <div class="${kind}-info">${item.desc}<br>獎勵：${item.reward}<br>進度：${current} / ${item.target}</div>
+        <div class="progress"><span style="width:${percent}%"></span></div>
+      `;
+      return div;
+    }
+
+    function renderPlayerList() {
+      const box = document.getElementById("playerList");
+      box.innerHTML = "";
+      const ranking = [...game.players].sort((a, b) => calculateScore(b) - calculateScore(a));
+      ranking.forEach((player, rankIndex) => {
+        const originalIndex = game.players.indexOf(player);
+        const card = document.createElement("div");
+        card.className = "player-card" + (originalIndex === game.currentPlayerIndex ? " current" : "");
+        card.innerHTML = `
+          <div class="player-card-top">
+            <div class="player-name">#${rankIndex + 1} ${player.icon} ${player.name}</div>
+            <div class="player-score">${calculateScore(player)} 分</div>
+          </div>
+          <div class="player-detail">
+            角色：${player.role.name}<br>
+            位置：${boardTiles[player.position].name}<br>
+            金幣 ${player.money}｜人氣 ${player.popularity}｜風味值 ${player.flavor}<br>
+            店面 ${player.shopLevel} 級｜料理 ${getCompletedCount(player)} 道｜任務 ${player.missions.filter(m => m.completed).length}｜成就 ${player.achievements.filter(a => a.completed).length}｜連擊 ${player.combo}
+          </div>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function renderLog() {
+      const logBox = document.getElementById("log");
+      logBox.innerHTML = game.log.slice(0, 180).map(item => `<div class="log-item">${escapeHtml(item)}</div>`).join("");
+    }
+
+    function renderAll() {
+      renderBoard();
+      renderStats();
+      renderIngredients();
+      renderRecipes();
+      renderMissions();
+      renderAchievements();
+      renderPlayerList();
+      renderLog();
+    }
+
+    function setTurnButtons() {
+      document.getElementById("rollBtn").disabled = game.gameOver || game.hasRolledThisTurn || game.isRolling || Boolean(pendingChoice);
+      document.getElementById("endTurnBtn").disabled = game.gameOver || !game.hasRolledThisTurn || game.isRolling || Boolean(pendingChoice);
+    }
+
+    function addLog(message) {
+      game.log.unshift(message);
+      game.log = game.log.slice(0, 220);
+      const logBox = document.getElementById("log");
+      if (logBox) renderLog();
+    }
+
+    function normalizePlayer(player) {
+      player.money = Math.max(0, Math.round(player.money));
+      player.popularity = Math.max(0, Math.round(player.popularity));
+      player.flavor = Math.max(0, Math.round(player.flavor));
+      player.combo = Math.max(0, Math.round(player.combo));
+    }
+
+    function showToast(message, type = "") {
+      const box = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.innerHTML = message;
+      box.appendChild(toast);
+      setTimeout(() => toast.remove(), 3350);
+    }
+
+    function bumpStats() {
+      document.querySelectorAll(".stat-card, .meter").forEach(card => {
+        card.classList.remove("bump");
+        void card.offsetWidth;
+        card.classList.add("bump");
+      });
+    }
+
+    function showFloatingReward(text) {
+      const el = document.createElement("div");
+      el.className = "floating-reward";
+      el.textContent = text;
+      el.style.left = `${Math.max(18, window.innerWidth / 2 - 86)}px`;
+      el.style.top = `${window.innerHeight / 2}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1200);
+    }
+
+    function showHelp() {
+      document.getElementById("helpModal").style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function openCookbook() {
+      const player = currentPlayer();
+      const byFamily = {};
+      recipeTemplates.forEach(recipe => {
+        byFamily[recipe.family] = byFamily[recipe.family] || [];
+        const done = player.recipes.some(r => r.name === recipe.name && r.completed);
+        byFamily[recipe.family].push(`${done ? "✅" : "⬜"} ${recipe.name}｜${recipe.area}｜${recipe.need.join("、")}`);
+      });
+      document.getElementById("cookbookContent").innerHTML = Object.keys(byFamily).sort().map(family => `
+        <div class="card">
+          <div class="card-title">${family}</div>
+          <div class="card-info">${byFamily[family].join("<br>")}</div>
+        </div>
+      `).join("");
+      document.getElementById("cookbookModal").style.display = "flex";
+    }
+
+    function restartToSetup() {
+      pendingChoice = null;
+      document.querySelectorAll(".modal-bg").forEach(modal => modal.style.display = "none");
+      document.getElementById("setup").style.display = "block";
+      document.getElementById("gameArea").style.display = "none";
+      document.getElementById("toastContainer").innerHTML = "";
+      renderNameInputs();
+    }
+
+    function saveGame(show = true) {
+      if (!game.players.length || game.gameOver) return;
+      const serializable = {
+        ...game,
+        dailyName: game.daily ? game.daily.name : null,
+        daily: undefined,
+        players: game.players.map(player => ({
+          ...player,
+          roleId: player.role.id,
+          role: undefined,
+          missions: player.missions.map(m => ({ name: m.name, completed: m.completed })),
+          achievements: player.achievements.map(a => ({ name: a.name, completed: a.completed }))
+        }))
+      };
+      localStorage.setItem(saveKey, JSON.stringify(serializable));
+      if (show) showToast("進度已儲存。", "good");
+    }
+
+    function loadSavedGame() {
+      const raw = localStorage.getItem(saveKey);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      game = freshGameState();
+      Object.assign(game, saved);
+      game.daily = dailyTasks.find(task => task.name === saved.dailyName) || dailyTasks[0];
+      game.players = saved.players.map(savedPlayer => {
+        const role = roles.find(r => r.id === savedPlayer.roleId) || roles[0];
+        const player = {
+          ...createPlayer(savedPlayer.name, role),
+          ...savedPlayer,
+          role,
+          missions: missionTemplates.map(template => ({ ...template, completed: savedPlayer.missions.some(m => m.name === template.name && m.completed) })),
+          achievements: achievementTemplates.map(template => ({ ...template, completed: savedPlayer.achievements.some(a => a.name === template.name && a.completed) }))
+        };
+        player.recipes = savedPlayer.recipes.map(recipe => ({ ...recipe, need: [...recipe.need] }));
+        return player;
+      });
+      document.getElementById("setup").style.display = "none";
+      document.getElementById("gameArea").style.display = "grid";
+      pendingChoice = null;
+      setTurnButtons();
+      renderAll();
+      showToast("已載入上次進度。", "good");
+    }
+
+    function playTone(freq, duration, type) {
+      if (!game.sound) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = 0.04;
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (error) {
+        game.sound = false;
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        document.querySelectorAll(".modal-bg").forEach(modal => {
+          if (modal.id !== "choiceModal") modal.style.display = "none";
+        });
+      }
+      if (event.code === "Space" && document.getElementById("gameArea").style.display === "grid") {
+        event.preventDefault();
+        if (!game.hasRolledThisTurn) rollDice();
+      }
+    });
+
+    renderNameInputs();
+  </script>
+</body>
+</html>
