@@ -308,6 +308,7 @@
     }
 
     .board-wrap {
+      overflow-x: auto;
       border: 1px solid rgba(141, 87, 32, 0.18);
       border-radius: 16px;
       padding: 12px;
@@ -317,16 +318,71 @@
     }
 
     .board {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(7, minmax(88px, 1fr));
-      gap: 10px;
+      grid-template-rows: repeat(7, minmax(88px, 1fr));
+      gap: 8px;
+      min-width: 760px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .board-center {
+      grid-column: 2 / 7;
+      grid-row: 2 / 7;
+      position: relative;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 12px;
+      padding: 22px;
+      border: 2px dashed rgba(216, 92, 34, 0.32);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at center, rgba(240, 180, 41, 0.22), transparent 50%),
+        linear-gradient(135deg, rgba(255,255,255,0.82), rgba(255,248,232,0.62));
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .board-center::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 132, 122, 0.22);
+      animation: slowSpin 18s linear infinite;
+    }
+
+    .board-center-title {
+      position: relative;
+      color: #7c3e00;
+      font-size: clamp(24px, 3vw, 42px);
+      font-weight: 1000;
+      letter-spacing: 2px;
+    }
+
+    .board-center-copy {
+      position: relative;
+      max-width: 480px;
+      color: #58483b;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .board-center-badges {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .tile {
       position: relative;
-      min-height: 122px;
+      min-height: 0;
       overflow: hidden;
-      padding: 9px;
+      padding: 8px;
       border: 2px solid #e1c49c;
       border-radius: 13px;
       background: #fff;
@@ -349,6 +405,7 @@
       border-color: var(--accent);
       background: #fff2d4;
       box-shadow: 0 0 0 4px rgba(216, 92, 34, 0.18);
+      transform: translateY(-2px);
     }
 
     .tile.just-landed {
@@ -356,7 +413,7 @@
     }
 
     .tile-icon {
-      font-size: 22px;
+      font-size: 20px;
       line-height: 1;
       margin-bottom: 4px;
     }
@@ -372,10 +429,10 @@
 
     .tile-name {
       position: relative;
-      min-height: 38px;
+      min-height: 32px;
       padding-right: 20px;
       color: #523000;
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1.35;
       font-weight: 900;
     }
@@ -395,7 +452,7 @@
     .tile-desc {
       position: relative;
       color: #5b5149;
-      font-size: 12px;
+      font-size: 11px;
       line-height: 1.38;
     }
 
@@ -433,6 +490,73 @@
     .tile-type-挑戰 { color: #b93a32; border-color: #e8665d; }
     .tile-type-交換 { color: #16847a; border-color: #5fcac0; }
     .tile-type-機會 { color: #5964bb; border-color: #9aa3ee; }
+    .tile-type-公營 { color: #3d6b9f; border-color: #70a4dc; }
+
+    .tile-step {
+      position: absolute;
+      left: 8px;
+      bottom: 7px;
+      color: rgba(82, 48, 0, 0.42);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .property-ribbon {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: calc(100% - 44px);
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(126, 75, 28, 0.18);
+      color: #5d3a12;
+      font-size: 11px;
+      font-weight: 1000;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 2;
+    }
+
+    .building-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      min-height: 20px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .building {
+      filter: drop-shadow(0 2px 1px rgba(0,0,0,0.12));
+      animation: buildingPop 0.32s ease;
+    }
+
+    .building.level-5 {
+      font-size: 18px;
+    }
+
+    .mini-player {
+      position: relative;
+    }
+
+    .mini-player.current-token {
+      min-width: 39px;
+      min-height: 39px;
+      border: 3px solid var(--accent);
+      font-size: 24px;
+      box-shadow: 0 0 0 4px rgba(216, 92, 34, 0.16), 0 8px 18px rgba(73, 40, 18, 0.16);
+    }
+
+    .mini-player.moving-token {
+      animation: tokenTravel 0.52s ease-in-out infinite;
+    }
 
     .stats {
       display: grid;
@@ -475,6 +599,74 @@
     .dice-rolling {
       display: inline-block;
       animation: diceRoll 0.5s ease-in-out infinite;
+    }
+
+    .dice-overlay {
+      position: fixed;
+      z-index: 36;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      background: rgba(48, 31, 18, 0.12);
+    }
+
+    .dice-overlay.show {
+      display: flex;
+    }
+
+    .dice-stage {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+      padding: 26px 30px;
+      border-radius: 22px;
+      background: rgba(255, 250, 242, 0.88);
+      box-shadow: 0 22px 64px rgba(44, 36, 29, 0.26);
+      backdrop-filter: blur(6px);
+    }
+
+    .dice-cube {
+      width: 132px;
+      height: 132px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 10px;
+      padding: 20px;
+      border-radius: 26px;
+      background:
+        linear-gradient(145deg, #ffffff, #f6dfc2);
+      border: 5px solid #fff7e8;
+      box-shadow:
+        inset -10px -12px 18px rgba(126, 75, 28, 0.16),
+        inset 8px 8px 16px rgba(255,255,255,0.8),
+        0 18px 36px rgba(66, 39, 18, 0.24);
+    }
+
+    .dice-cube.rolling {
+      animation: diceCubeRoll 0.58s ease-in-out infinite;
+    }
+
+    .dice-cube.final {
+      animation: diceCubeLand 0.72s cubic-bezier(.2, 1.35, .28, 1);
+    }
+
+    .dice-pip {
+      width: 18px;
+      height: 18px;
+      align-self: center;
+      justify-self: center;
+      border-radius: 999px;
+      background: #2b2119;
+      box-shadow: inset 2px 2px 2px rgba(255,255,255,0.22);
+    }
+
+    .dice-caption {
+      color: #6a3900;
+      font-size: 18px;
+      font-weight: 1000;
     }
 
     .actions {
@@ -721,6 +913,39 @@
       font-size: 28px;
     }
 
+    .action-modal .modal {
+      width: min(560px, 100%);
+      text-align: left;
+    }
+
+    .action-summary {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .action-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      animation: actionLineIn 0.28s ease both;
+    }
+
+    .action-line strong {
+      color: #5c3700;
+    }
+
+    .action-line span {
+      color: #bd4b10;
+      font-weight: 1000;
+      white-space: nowrap;
+    }
+
     .modal-actions {
       display: flex;
       gap: 10px;
@@ -805,6 +1030,19 @@
       100% { transform: rotate(0deg) scale(1); }
     }
 
+    @keyframes diceCubeRoll {
+      0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1); }
+      35% { transform: rotateX(115deg) rotateY(60deg) rotateZ(-18deg) scale(1.08); }
+      70% { transform: rotateX(230deg) rotateY(170deg) rotateZ(18deg) scale(0.96); }
+      100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(0deg) scale(1); }
+    }
+
+    @keyframes diceCubeLand {
+      0% { transform: translateY(-26px) rotateX(90deg) rotateZ(-10deg) scale(1.08); }
+      58% { transform: translateY(8px) rotateX(0deg) rotateZ(2deg) scale(0.96); }
+      100% { transform: translateY(0) rotateX(0deg) rotateZ(0deg) scale(1); }
+    }
+
     @keyframes landedPulse {
       0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(216,92,34,0.55); }
       45% { transform: scale(1.035); box-shadow: 0 0 0 8px rgba(216,92,34,0.18); }
@@ -844,14 +1082,32 @@
       100% { transform: translateY(-62px) scale(1.08); opacity: 0; }
     }
 
+    @keyframes slowSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes actionLineIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes buildingPop {
+      from { opacity: 0; transform: translateY(6px) scale(0.82); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes tokenTravel {
+      0% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-9px) scale(1.12); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
     @media (max-width: 1160px) {
       .container {
         grid-template-columns: 1fr;
       }
 
-      .board {
-        grid-template-columns: repeat(4, minmax(100px, 1fr));
-      }
+      .board { min-width: 720px; }
     }
 
     @media (max-width: 720px) {
@@ -883,9 +1139,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .board {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .board { min-width: 650px; }
 
       .actions {
         grid-template-columns: 1fr;
@@ -911,6 +1165,13 @@
   </header>
 
   <div id="toastContainer" class="toast-container"></div>
+
+  <div id="diceOverlay" class="dice-overlay" aria-hidden="true">
+    <div class="dice-stage">
+      <div id="bigDice" class="dice-cube"></div>
+      <div id="diceCaption" class="dice-caption">骰子滾動中</div>
+    </div>
+  </div>
 
   <section id="setup" class="setup">
     <h2>遊戲設定</h2>
@@ -945,6 +1206,42 @@
         <select id="soundToggle">
           <option value="on" selected>開啟簡短音效</option>
           <option value="off">關閉音效</option>
+        </select>
+      </div>
+      <div>
+        <label for="buyUnlockLaps">購買地點門檻（個人經過起點次數）</label>
+        <input id="buyUnlockLaps" type="number" min="0" max="99" value="0" />
+      </div>
+      <div>
+        <label for="buildUnlockLaps">建造餐廳門檻（個人經過起點次數）</label>
+        <input id="buildUnlockLaps" type="number" min="0" max="99" value="3" />
+      </div>
+      <div>
+        <label for="propertyMode">地產購買</label>
+        <select id="propertyMode">
+          <option value="on" selected>開啟：可購買料理/夜市/市場地點</option>
+          <option value="off">關閉：只玩料理與事件</option>
+        </select>
+      </div>
+      <div>
+        <label for="mortgageMode">抵押規則</label>
+        <select id="mortgageMode">
+          <option value="on" selected>開啟：可抵押自己的地產換現金</option>
+          <option value="off">關閉抵押</option>
+        </select>
+      </div>
+      <div>
+        <label for="auctionMode">拍賣規則</label>
+        <select id="auctionMode">
+          <option value="auto" selected>自動拍賣：無人購買時可能觸發低價拍賣</option>
+          <option value="off">關閉拍賣</option>
+        </select>
+      </div>
+      <div>
+        <label for="publicStockMode">公營機構股份</label>
+        <select id="publicStockMode">
+          <option value="on" selected>開啟：停在公營格可買股份</option>
+          <option value="off">關閉公股玩法</option>
         </select>
       </div>
     </div>
@@ -1015,16 +1312,23 @@
         <div class="stat-card"><div class="stat-title">金幣</div><div id="money" class="stat-value">500</div></div>
         <div class="stat-card"><div class="stat-title">人氣</div><div id="popularity" class="stat-value">0</div></div>
         <div class="stat-card"><div class="stat-title">風味值</div><div id="flavor" class="stat-value">0</div></div>
-        <div class="stat-card"><div class="stat-title">店面等級</div><div id="shopLevel" class="stat-value">1</div></div>
+        <div class="stat-card"><div class="stat-title">最高餐廳</div><div id="shopLevel" class="stat-value">0</div></div>
         <div class="stat-card"><div class="stat-title">完成料理</div><div id="cookCount" class="stat-value">0</div></div>
         <div class="stat-card"><div class="stat-title">總分</div><div id="score" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-title">經過起點</div><div id="laps" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-title">地產數</div><div id="propertyCount" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-title">公股</div><div id="publicShares" class="stat-value">0</div></div>
       </div>
 
       <div class="actions">
         <button id="rollBtn" onclick="rollDice()">擲骰子</button>
+        <button class="success" id="buyPropertyBtn" onclick="buyProperty()">購買地點</button>
+        <button class="teal" id="buildRestaurantBtn" onclick="buildRestaurant()">建造餐廳</button>
+        <button class="purple" id="buyPublicStockBtn" onclick="buyPublicStock()">購買公股</button>
         <button class="success" onclick="tryCook()">製作料理</button>
-        <button class="teal" onclick="upgradeShop()">升級店面</button>
+        <button class="teal" id="redeemMortgageBtn" onclick="redeemMortgage()">贖回抵押</button>
         <button class="purple" onclick="useSpecialSkill()">角色技能</button>
+        <button class="secondary" id="mortgagePropertyBtn" onclick="mortgageProperty()">抵押地產</button>
         <button onclick="stealCustomers()">擺攤搶客</button>
         <button class="secondary" onclick="openCookbook()">料理圖鑑</button>
         <button class="ghost" onclick="showHelp()">遊戲說明</button>
@@ -1077,6 +1381,17 @@
     </div>
   </div>
 
+  <div id="actionModal" class="modal-bg action-modal">
+    <div class="modal">
+      <h2 id="actionTitle">事件結算</h2>
+      <div id="actionIntro" class="card-info"></div>
+      <div id="actionSummary" class="action-summary"></div>
+      <div class="modal-actions">
+        <button onclick="closeModal('actionModal')">知道了</button>
+      </div>
+    </div>
+  </div>
+
   <div id="resultModal" class="modal-bg">
     <div class="modal">
       <h2>遊戲結束</h2>
@@ -1093,7 +1408,7 @@
       <h2>遊戲說明</h2>
       <div class="help-content">
         <h3>目標</h3>
-        <p>收集食材、完成料理、升級店面、解任務與成就。遊戲結束時總分最高者獲勝。</p>
+        <p>收集食材、完成料理、購買地產、建造餐廳、解任務與成就。遊戲結束時總分最高者獲勝。</p>
         <h3>更好玩的新增系統</h3>
         <ul>
           <li>料理連擊：連續做出料理會提高金幣與風味獎勵，空轉太久會下降。</li>
@@ -1101,9 +1416,15 @@
           <li>流行趨勢：每 5 回合更換熱門地區與熱門食材，順勢做菜分數更高。</li>
           <li>限時委託：全玩家競爭同一個短期目標，先完成的人拿額外獎勵。</li>
           <li>擺攤搶客：花金幣挑戰其他玩家，成功偷人氣，失敗會幫對方炒熱話題。</li>
+          <li>地產與餐廳：購買地點與建造餐廳都看個人經過起點次數；達標後不必等其他玩家。</li>
+          <li>必須停在可購買地點才能買地；必須再次停在自己的地產上才能付錢蓋餐廳。</li>
+          <li>餐廳共有 5 級，等級越高建造越貴，但其他玩家停留時要付更高過路費。</li>
+          <li>公營機構：只有停在公營格可購買股份，之後每次經過起點都能領分紅。</li>
+          <li>抵押與贖回：抵押後地產仍屬於你，但不收租、不能建造；贖回後恢復正常。</li>
+          <li>拍賣與規則：設定頁可開關抵押、拍賣、地產購買與公股玩法，也可自由輸入圈數門檻。</li>
         </ul>
         <h3>分數公式</h3>
-        <div class="formula-box">總分 = 金幣 + 人氣 x 8 + 風味值 x 12 + 料理 x 115 + 任務 x 140 + 成就 x 70 + 連擊 x 25</div>
+        <div class="formula-box">總分 = 金幣 + 地產價值 + 公股價值 + 人氣 x 8 + 風味值 x 12 + 料理 x 115 + 任務 x 140 + 成就 x 70 + 連擊 x 25</div>
       </div>
       <div class="modal-actions">
         <button onclick="closeModal('helpModal')">關閉說明</button>
@@ -1214,6 +1535,8 @@
       }
     ];
 
+    const tokenChoices = ["🚚", "🥢", "📸", "🍳", "📒", "🍜", "🧋", "🍙", "🥟", "🍧", "🛵", "🎪"];
+
     const boardTiles = [
       { name: "起點餐車", icon: "🚚", type: "起點", desc: "通過或抵達可獲得營收。" },
       { name: "宜蘭市場", icon: "🧅", type: "食材", desc: "取得地方食材。" },
@@ -1235,7 +1558,7 @@
       { name: "美食挑戰賽", icon: "🎲", type: "挑戰", desc: "高風險高報酬。" },
       { name: "老顧客聚會", icon: "🫶", type: "事件", desc: "二選一人情味事件。" },
       { name: "名店交流會", icon: "🏠", type: "升級", desc: "升級與人氣加成。" },
-      { name: "食材交換市集", icon: "🤝", type: "交換", desc: "用金幣換指定缺料。" },
+      { name: "合作金庫商會", icon: "🏦", type: "公營", desc: "可購買公營機構股份，之後領分紅。" },
       { name: "快閃媒體日", icon: "📸", type: "機會", desc: "人氣或連擊機會。" },
       { name: "深夜排隊潮", icon: "🌙", type: "夜市", desc: "高收入但可能消耗食材。" },
       { name: "島味總決賽", icon: "🏁", type: "結算", desc: "獲得風味並檢查成就。" }
@@ -1266,7 +1589,7 @@
     const missionTemplates = [
       { name: "南台灣招牌", desc: "完成屏東萬巒豬腳與台南牛肉湯。", reward: "金幣 +190、風味值 +3", progress: p => Math.min(2, Number(hasRecipe(p, "屏東萬巒豬腳")) + Number(hasRecipe(p, "台南牛肉湯"))), target: 2, done: p => hasRecipe(p, "屏東萬巒豬腳") && hasRecipe(p, "台南牛肉湯"), give: p => { p.money += 190; p.flavor += 3; } },
       { name: "米食達人", desc: "完成任 3 道米食料理。", reward: "人氣 +5、風味值 +2", progress: p => p.recipes.filter(r => r.completed && r.family === "米食").length, target: 3, done: p => p.recipes.filter(r => r.completed && r.family === "米食").length >= 3, give: p => { p.popularity += 5; p.flavor += 2; } },
-      { name: "夜市起家", desc: "店面等級達到 3。", reward: "金幣 +140、人氣 +3", progress: p => p.shopLevel, target: 3, done: p => p.shopLevel >= 3, give: p => { p.money += 140; p.popularity += 3; } },
+      { name: "夜市起家", desc: "擁有任一座 3 級以上餐廳。", reward: "金幣 +140、人氣 +3", progress: p => highestRestaurantLevel(p), target: 3, done: p => highestRestaurantLevel(p) >= 3, give: p => { p.money += 140; p.popularity += 3; } },
       { name: "料理收藏家", desc: "完成任 5 道料理。", reward: "風味值 +5、人氣 +5", progress: p => getCompletedCount(p), target: 5, done: p => getCompletedCount(p) >= 5, give: p => { p.flavor += 5; p.popularity += 5; } },
       { name: "湯品暖心線", desc: "完成任 2 道湯品料理。", reward: "金幣 +100、風味值 +4", progress: p => p.recipes.filter(r => r.completed && r.family === "湯品").length, target: 2, done: p => p.recipes.filter(r => r.completed && r.family === "湯品").length >= 2, give: p => { p.money += 100; p.flavor += 4; } }
     ];
@@ -1300,6 +1623,69 @@
       [
         { title: "裝潢換招牌", desc: "金幣 -90，人氣 +4，店面等級 3 時額外風味 +2。", effect: p => { p.money -= 90; p.popularity += 4; if (p.shopLevel >= 3) p.flavor += 2; }, type: "warn" },
         { title: "做熟客口碑", desc: "風味值 +2、金幣 +60。", effect: p => { p.flavor += 2; p.money += 60; }, type: "good" }
+      ],
+      [
+        { title: "老店師傅來巡攤", desc: "風味值 +3；若完成料理少於 2 道，再補 1 張缺料。", effect: p => { p.flavor += 3; if (getCompletedCount(p) < 2) addNeededIngredient(p); }, type: "good" },
+        { title: "堅持自己的配方", desc: "料理連擊 +2，但人氣 -1。", effect: p => { p.combo += 2; p.popularity -= 1; }, type: "warn" }
+      ],
+      [
+        { title: "排隊客人太多", desc: "人氣 +3、金幣 +70，但隨機消耗 1 張食材。", effect: p => { p.popularity += rolePopularityBonus(p, 3); p.money += 70; removeRandomIngredient(p); }, type: "warn" },
+        { title: "發號碼牌控場", desc: "金幣 +90、風味值 +1。", effect: p => { p.money += 90; p.flavor += 1; }, type: "good" }
+      ],
+      [
+        { title: "被同行挖角員工", desc: "金幣 -60；若店面等級 3 以上，改為人氣 +2。", effect: p => { if (p.shopLevel >= 3) p.popularity += 2; else p.money -= 60; }, type: "warn" },
+        { title: "請員工吃宵夜", desc: "金幣 -40、料理連擊 +1、風味值 +2。", effect: p => { p.money -= 40; p.combo += 1; p.flavor += 2; }, type: "good" }
+      ],
+      [
+        { title: "媒體誤報價格", desc: "擲挑戰骰，成功人氣 +5，失敗人氣 -2。", effect: p => riskRoll(p, 4, () => { p.popularity += 5; }, () => { p.popularity -= 2; }), type: "warn" },
+        { title: "公開透明菜單", desc: "人氣 +2、金幣 +50。", effect: p => { p.popularity += rolePopularityBonus(p, 2); p.money += 50; }, type: "good" }
+      ],
+      [
+        { title: "深夜試菜成功", desc: "風味值 +4、料理連擊 +1。", effect: p => { p.flavor += 4; p.combo += 1; }, type: "good" },
+        { title: "熬夜備料失手", desc: "獲得 3 張食材，但風味值 -1。", effect: p => { addRandomIngredient(p, 3); p.flavor -= 1; }, type: "warn" }
+      ],
+      [
+        { title: "地方媽媽團購", desc: "金幣 +160；若有米食料理完成，再人氣 +2。", effect: p => { p.money += paceValue(160); if (p.recipes.some(r => r.completed && r.family === "米食")) p.popularity += 2; }, type: "good" },
+        { title: "送試吃衝口碑", desc: "金幣 -50、人氣 +4、風味值 +1。", effect: p => { p.money -= 50; p.popularity += rolePopularityBonus(p, 4); p.flavor += 1; }, type: "good" }
+      ],
+      [
+        { title: "食材車晚到", desc: "失去 1 張食材，補償金幣 +80。", effect: p => { removeRandomIngredient(p); p.money += 80; }, type: "warn" },
+        { title: "改賣現有小點", desc: "若可製作料理立刻完成 1 道，否則人氣 +1。", effect: p => { if (!cookOne(p, true)) p.popularity += rolePopularityBonus(p, 1); }, type: "good" }
+      ]
+    ];
+
+    const chanceChoices = [
+      [
+        { title: "機會：快閃直播", desc: "人氣 +4；若命中流行趨勢，金幣 +100。", effect: p => { p.popularity += rolePopularityBonus(p, 4); if (hasTrendReady(p)) p.money += 100; }, type: "good" },
+        { title: "機會：低調備賽", desc: "風味值 +2、料理連擊 +1。", effect: p => { p.flavor += 2; p.combo += 1; }, type: "good" }
+      ],
+      [
+        { title: "機會：美食節邀請函", desc: "依已完成料理數獲得金幣，每道 +45。", effect: p => { p.money += paceValue(getCompletedCount(p) * 45); }, type: "good" },
+        { title: "機會：臨時攤位升級", desc: "本回合升級折扣 +90，人氣 +1。", effect: p => { p.upgradeDiscount = (p.upgradeDiscount || 0) + 90; p.popularity += 1; }, type: "good" }
+      ],
+      [
+        { title: "機會：食材盲盒", desc: "獲得 4 張食材，但隨機失去 1 張。", effect: p => { addRandomIngredient(p, 4); removeRandomIngredient(p); }, type: "warn" },
+        { title: "機會：指定補料", desc: "獲得 2 張目前缺少的食材。", effect: p => { addNeededIngredient(p); addNeededIngredient(p); }, type: "good" }
+      ],
+      [
+        { title: "機會：名店聯名", desc: "金幣 -120、人氣 +6、風味值 +2。", effect: p => { p.money -= 120; p.popularity += rolePopularityBonus(p, 6); p.flavor += 2; }, type: "warn" },
+        { title: "機會：小成本快閃", desc: "金幣 +80、人氣 +2。", effect: p => { p.money += 80; p.popularity += rolePopularityBonus(p, 2); }, type: "good" }
+      ],
+      [
+        { title: "機會：熟客集點卡", desc: "人氣 +2，之後若本回合做菜連擊再 +1。", effect: p => { p.popularity += rolePopularityBonus(p, 2); p.combo += 1; }, type: "good" },
+        { title: "機會：外送平台首頁", desc: "擲挑戰骰，成功金幣 +260，失敗金幣 -70。", effect: p => riskRoll(p, 4, () => { p.money += paceValue(260); }, () => { p.money -= 70; }), type: "warn" }
+      ],
+      [
+        { title: "機會：市場殺價成功", desc: "金幣 +60、獲得 2 張食材。", effect: p => { p.money += 60; addRandomIngredient(p, 2); }, type: "good" },
+        { title: "機會：買下限量好料", desc: "金幣 -90、獲得 3 張缺料。", effect: p => { p.money -= 90; addNeededIngredient(p); addNeededIngredient(p); addNeededIngredient(p); }, type: "warn" }
+      ],
+      [
+        { title: "機會：顧客打卡牆", desc: "人氣 +3、金幣 +40。", effect: p => { p.popularity += rolePopularityBonus(p, 3); p.money += 40; }, type: "good" },
+        { title: "機會：主廚試吃會", desc: "風味值 +3；若料理連擊達 2，再人氣 +2。", effect: p => { p.flavor += 3; if (p.combo >= 2) p.popularity += 2; }, type: "good" }
+      ],
+      [
+        { title: "機會：排隊太長被抱怨", desc: "人氣 -1，但金幣 +180。", effect: p => { p.popularity -= 1; p.money += paceValue(180); }, type: "warn" },
+        { title: "機會：加開第二鍋", desc: "金幣 +90、料理連擊 +1。", effect: p => { p.money += 90; p.combo += 1; }, type: "good" }
       ]
     ];
 
@@ -1333,7 +1719,20 @@
         log: [],
         trend: null,
         daily: null,
-        completedDaily: null
+        completedDaily: null,
+        eventDeck: [],
+        chanceDeck: [],
+        properties: [],
+        publicFund: { sharePrice: 180, dividendBase: 35 },
+        settings: {
+          buyUnlockLaps: 0,
+          buildUnlockLaps: 3,
+          propertyMode: "on",
+          mortgageMode: "on",
+          auctionMode: "auto",
+          publicStockMode: "on"
+        },
+        movingPlayerIndex: null
       };
     }
 
@@ -1348,8 +1747,12 @@
           <label for="playerName${i}">玩家 ${i + 1} 名稱</label>
           <input id="playerName${i}" value="玩家 ${i + 1}" maxlength="8" />
           <label for="playerRole${i}">角色</label>
-          <select id="playerRole${i}">
+        <select id="playerRole${i}">
             ${roles.map((role, idx) => `<option value="${idx}" ${i === idx ? "selected" : ""}>${role.icon} ${role.name}｜${role.desc}</option>`).join("")}
+          </select>
+          <label for="playerToken${i}">地圖棋子圖示</label>
+          <select id="playerToken${i}">
+            ${tokenChoices.map((token, idx) => `<option value="${token}" ${i === idx ? "selected" : ""}>${token} 棋子 ${idx + 1}</option>`).join("")}
           </select>
         `;
         box.appendChild(card);
@@ -1363,11 +1766,22 @@
       game.maxRound = Number(document.getElementById("maxRound").value);
       game.pace = document.getElementById("gamePace").value;
       game.sound = document.getElementById("soundToggle").value === "on";
+      game.settings = {
+        buyUnlockLaps: Math.max(0, Number(document.getElementById("buyUnlockLaps").value) || 0),
+        buildUnlockLaps: Math.max(0, Number(document.getElementById("buildUnlockLaps").value) || 0),
+        propertyMode: document.getElementById("propertyMode").value,
+        mortgageMode: document.getElementById("mortgageMode").value,
+        auctionMode: document.getElementById("auctionMode").value,
+        publicStockMode: document.getElementById("publicStockMode").value
+      };
       for (let i = 0; i < count; i++) {
         const inputName = document.getElementById(`playerName${i}`).value.trim();
         const roleIndex = Number(document.getElementById(`playerRole${i}`).value);
-        game.players.push(createPlayer(inputName || `玩家 ${i + 1}`, roles[roleIndex]));
+        const token = document.getElementById(`playerToken${i}`).value;
+        game.players.push(createPlayer(inputName || `玩家 ${i + 1}`, roles[roleIndex], token));
       }
+      setupDecks();
+      setupPropertyMarket();
       rollNewTrend();
       rollNewDaily();
       document.getElementById("setup").style.display = "none";
@@ -1380,13 +1794,15 @@
       saveGame(false);
     }
 
-    function createPlayer(name, role) {
+    function createPlayer(name, role, token = role.icon) {
       return {
         name,
         roleId: role.id,
         role,
-        icon: role.icon,
+        roleIcon: role.icon,
+        icon: token,
         position: 0,
+        laps: 0,
         money: role.startMoney,
         popularity: role.startPopularity,
         flavor: role.startFlavor,
@@ -1402,6 +1818,7 @@
         dailyPopularity: 0,
         dailyIngredients: 0,
         dailyMarketMoney: 0,
+        publicShares: 0,
         stealUsedThisTurn: false,
         hypeBoost: false
       };
@@ -1411,10 +1828,200 @@
       return game.players[game.currentPlayerIndex];
     }
 
+    function setupDecks() {
+      game.eventDeck = shuffleIndexes(eventChoices.length);
+      game.chanceDeck = shuffleIndexes(chanceChoices.length);
+    }
+
+    function setupPropertyMarket() {
+      game.properties = boardTiles.map((tile, index) => {
+        const buyable = ["料理", "夜市", "食材"].includes(tile.type);
+        if (!buyable) return null;
+        const typeBonus = tile.type === "夜市" ? 70 : tile.type === "料理" ? 35 : 0;
+        const price = paceValue(210 + index * 8 + typeBonus);
+        return {
+          tileIndex: index,
+          owner: null,
+          level: 0,
+          mortgaged: false,
+          price,
+          buildCost: paceValue(150 + index * 6 + typeBonus),
+          rentBase: paceValue(34 + index * 2 + Math.round(typeBonus / 4))
+        };
+      });
+    }
+
+    function shuffleIndexes(length) {
+      const arr = Array.from({ length }, (_, index) => index);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function drawDeckIndex(deckName, length) {
+      if (!game[deckName] || game[deckName].length === 0) game[deckName] = shuffleIndexes(length);
+      return game[deckName].shift();
+    }
+
+    function snapshotPlayer(player) {
+      const ingredientCounts = {};
+      player.ingredients.forEach(item => ingredientCounts[item] = (ingredientCounts[item] || 0) + 1);
+      return {
+        money: player.money,
+        popularity: player.popularity,
+        flavor: player.flavor,
+        shopLevel: player.shopLevel,
+        combo: player.combo,
+        completed: getCompletedCount(player),
+        missions: player.missions.filter(m => m.completed).length,
+        achievements: player.achievements.filter(a => a.completed).length,
+        laps: player.laps,
+        shares: player.publicShares,
+        ingredients: ingredientCounts
+      };
+    }
+
+    function diffPlayer(player, before) {
+      const after = snapshotPlayer(player);
+      const rows = [];
+      const statMap = [
+        ["金幣", "money", "🪙"],
+        ["人氣", "popularity", "✨"],
+        ["風味值", "flavor", "🥢"],
+        ["店面等級", "shopLevel", "🏠"],
+        ["料理連擊", "combo", "🔥"],
+        ["經過起點", "laps", "🔁"],
+        ["公股股份", "shares", "🏦"],
+        ["完成料理", "completed", "🍳"],
+        ["任務", "missions", "🎯"],
+        ["成就", "achievements", "🏅"]
+      ];
+      statMap.forEach(([label, key, icon]) => {
+        const delta = after[key] - before[key];
+        if (delta !== 0) rows.push({ label: `${icon} ${label}`, value: `${delta > 0 ? "+" : ""}${delta}` });
+      });
+      const names = new Set([...Object.keys(before.ingredients), ...Object.keys(after.ingredients)]);
+      const gained = [];
+      const lost = [];
+      names.forEach(name => {
+        const delta = (after.ingredients[name] || 0) - (before.ingredients[name] || 0);
+        if (delta > 0) gained.push(`${name} x${delta}`);
+        if (delta < 0) lost.push(`${name} x${Math.abs(delta)}`);
+      });
+      if (gained.length) rows.push({ label: "🧺 獲得食材", value: gained.join("、") });
+      if (lost.length) rows.push({ label: "📦 消耗/失去食材", value: lost.join("、") });
+      return rows;
+    }
+
+    function showActionSummary(title, intro, rows, type = "good") {
+      if (!rows.length) return;
+      document.getElementById("actionTitle").textContent = title;
+      document.getElementById("actionIntro").textContent = intro;
+      document.getElementById("actionSummary").innerHTML = rows.map((row, index) => `
+        <div class="action-line" style="animation-delay:${index * 0.045}s">
+          <strong>${row.label}</strong>
+          <span>${row.value}</span>
+        </div>
+      `).join("");
+      document.getElementById("actionModal").style.display = "flex";
+      showToast(title, type);
+    }
+
+    function showPlayerDelta(player, before, title, intro, type = "good") {
+      showActionSummary(title, intro, diffPlayer(player, before), type);
+    }
+
+    function showLandingSummary(player, before, tile) {
+      const rows = diffPlayer(player, before);
+      if (!rows.length) rows.push({ label: "📌 格子提示", value: tile.desc });
+      showActionSummary(`抵達：${tile.name}`, `${player.icon} ${player.name} 觸發「${tile.type}」格效果。`, rows, "good");
+    }
+
+    function renderDicePips(value) {
+      const map = {
+        1: [5],
+        2: [1, 9],
+        3: [1, 5, 9],
+        4: [1, 3, 7, 9],
+        5: [1, 3, 5, 7, 9],
+        6: [1, 3, 4, 6, 7, 9]
+      };
+      return Array.from({ length: 9 }, (_, index) => map[value].includes(index + 1) ? `<span class="dice-pip"></span>` : `<span></span>`).join("");
+    }
+
+    function showDiceOverlay(value, rolling, caption) {
+      const overlay = document.getElementById("diceOverlay");
+      const cube = document.getElementById("bigDice");
+      overlay.classList.add("show");
+      cube.className = `dice-cube ${rolling ? "rolling" : "final"}`;
+      cube.innerHTML = renderDicePips(value);
+      document.getElementById("diceCaption").textContent = caption;
+    }
+
+    function hideDiceOverlay(delay = 900) {
+      setTimeout(() => {
+        document.getElementById("diceOverlay").classList.remove("show");
+        document.getElementById("bigDice").className = "dice-cube";
+      }, delay);
+    }
+
     function paceValue(value) {
       if (game.pace === "wild") return Math.round(value * 1.22);
       if (game.pace === "tight") return Math.round(value * 0.86);
       return value;
+    }
+
+    function currentProperty() {
+      return game.properties && game.properties[currentPlayer().position];
+    }
+
+    function propertyOwner(prop) {
+      return prop && prop.owner !== null ? game.players[prop.owner] : null;
+    }
+
+    function isPropertyEnabled() {
+      return game.settings && game.settings.propertyMode === "on";
+    }
+
+    function rentFor(prop) {
+      if (!prop || prop.mortgaged || prop.owner === null) return 0;
+      const owner = game.players[prop.owner];
+      const chainBonus = game.properties.filter(item => item && item.owner === prop.owner && !item.mortgaged && boardTiles[item.tileIndex].type === boardTiles[prop.tileIndex].type).length >= 3 ? 1.25 : 1;
+      const fameBonus = owner ? 1 + Math.min(owner.popularity, 30) * 0.01 : 1;
+      return Math.round(prop.rentBase * (1 + prop.level * 0.85) * chainBonus * fameBonus);
+    }
+
+    function buildingIcons(level) {
+      if (!level) return "";
+      if (level >= 5) return `<span class="building level-5" title="五星旗艦餐廳">🏯</span>`;
+      return Array.from({ length: level }, () => `<span class="building" title="餐廳等級 ${level}">🏠</span>`).join("");
+    }
+
+    function playerPropertyCount(playerIndex) {
+      return game.properties.filter(prop => prop && prop.owner === playerIndex).length;
+    }
+
+    function activePropertyCount(playerIndex) {
+      return game.properties.filter(prop => prop && prop.owner === playerIndex && !prop.mortgaged).length;
+    }
+
+    function mortgagedPropertyCount(playerIndex) {
+      return game.properties.filter(prop => prop && prop.owner === playerIndex && prop.mortgaged).length;
+    }
+
+    function highestRestaurantLevel(player) {
+      const index = game.players.indexOf(player);
+      if (index < 0 || !game.properties) return 0;
+      return game.properties.reduce((max, prop) => prop && prop.owner === index ? Math.max(max, prop.level) : max, 0);
+    }
+
+    function restaurantPower(player) {
+      const index = game.players.indexOf(player);
+      if (index < 0 || !game.properties) return 1;
+      const levelSum = game.properties.reduce((sum, prop) => prop && prop.owner === index && !prop.mortgaged ? sum + prop.level : sum, 0);
+      return 1 + Math.floor(levelSum / 2);
     }
 
     function rolePopularityBonus(player, base) {
@@ -1436,10 +2043,14 @@
     function rollDice() {
       if (game.gameOver || game.hasRolledThisTurn || game.isRolling || pendingChoice) return;
       const player = currentPlayer();
+      const movingIndex = game.currentPlayerIndex;
       game.isRolling = true;
+      game.movingPlayerIndex = movingIndex;
       setTurnButtons();
+      renderBoard();
       const diceBox = document.getElementById("dice");
       diceBox.classList.add("dice-rolling");
+      showDiceOverlay(1, true, "骰子滾動中");
       playTone(360, 0.05, "square");
 
       let ticks = 0;
@@ -1447,35 +2058,57 @@
         const temp = Math.floor(Math.random() * 6) + 1;
         game.dice = diceFaces[temp - 1];
         diceBox.textContent = game.dice;
+        showDiceOverlay(temp, true, "骰子滾動中");
         ticks++;
         if (ticks >= 13) {
           clearInterval(rollingTimer);
           const dice = Math.floor(Math.random() * 6) + 1;
           const oldPosition = player.position;
+          const before = snapshotPlayer(player);
           game.dice = `${diceFaces[dice - 1]} ${dice}`;
           game.hasRolledThisTurn = true;
-          game.isRolling = false;
-          player.position = (player.position + dice) % boardTiles.length;
-          game.lastLandedPosition = player.position;
-          if (oldPosition + dice >= boardTiles.length) {
-            const income = paceValue(120);
-            player.money += income;
-            addLog(`${player.name} 經過起點，獲得巡迴營收金幣 +${income}。`);
-          }
           diceBox.textContent = game.dice;
           diceBox.classList.remove("dice-rolling");
-          addLog(`${player.icon} ${player.name} 擲出 ${dice} 點，來到「${boardTiles[player.position].name}」。`);
-          showToast(`${player.icon} ${player.name} 擲出 ${dice} 點！`, "good");
+          showDiceOverlay(dice, false, `${player.name} 擲出 ${dice} 點`);
+          hideDiceOverlay();
           playTone(520, 0.08, "triangle");
+          animatePlayerMove(player, dice, oldPosition, before);
+        }
+      }, 64);
+    }
+
+    function animatePlayerMove(player, steps, oldPosition, before) {
+      let moved = 0;
+      const timer = setInterval(() => {
+        moved++;
+        player.position = (player.position + 1) % boardTiles.length;
+        game.lastLandedPosition = player.position;
+        renderBoard();
+        playTone(420 + moved * 22, 0.035, "square");
+        if (moved >= steps) {
+          clearInterval(timer);
+          if (oldPosition + steps >= boardTiles.length) {
+            const income = paceValue(120);
+            player.laps += 1;
+            player.money += income;
+            payPublicDividends(player);
+            addLog(`${player.name} 經過起點第 ${player.laps} 次，獲得巡迴營收金幣 +${income}。`);
+          }
+          game.isRolling = false;
+          game.movingPlayerIndex = null;
+          addLog(`${player.icon} ${player.name} 擲出 ${steps} 點，來到「${boardTiles[player.position].name}」。`);
+          showToast(`${player.icon} ${player.name} 擲出 ${steps} 點！`, "good");
           handleTileEffect(player, boardTiles[player.position]);
+          handlePropertyLanding(player, before);
           normalizePlayer(player);
           checkRewards(player);
+          if (!pendingChoice) showLandingSummary(player, before, boardTiles[player.position]);
           setTurnButtons();
           renderAll();
           bumpStats();
           saveGame(false);
         }
-      }, 64);
+      }, 190);
     }
 
     function handleTileEffect(player, tile) {
@@ -1486,7 +2119,7 @@
           if (tile.name.includes("米粉")) addSpecificIngredient(player, "米粉");
           break;
         case "事件":
-          drawChoiceEvent(player);
+          drawChoiceEvent(player, "命運");
           break;
         case "夜市":
           nightMarketIncome(player, tile.name.includes("深夜"));
@@ -1513,7 +2146,10 @@
           exchangeMarket(player);
           break;
         case "機會":
-          mediaChance(player);
+          drawChoiceEvent(player, "機會");
+          break;
+        case "公營":
+          addLog(`${player.name} 來到公營機構，可購買公股或領取未來分紅。`);
           break;
         case "結算":
           player.flavor += 2;
@@ -1566,11 +2202,14 @@
       return removed;
     }
 
-    function drawChoiceEvent(player) {
-      const pair = eventChoices[Math.floor(Math.random() * eventChoices.length)];
+    function drawChoiceEvent(player, deckType = "命運") {
+      const isChance = deckType === "機會";
+      const source = isChance ? chanceChoices : eventChoices;
+      const deckName = isChance ? "chanceDeck" : "eventDeck";
+      const pair = source[drawDeckIndex(deckName, source.length)];
       pendingChoice = { playerIndex: game.currentPlayerIndex, pair };
-      document.getElementById("choiceTitle").textContent = "人情味事件：你要怎麼做？";
-      document.getElementById("choiceIntro").textContent = `${player.icon} ${player.name} 抽到事件。選一張卡結算效果。`;
+      document.getElementById("choiceTitle").textContent = `${deckType}牌：你要怎麼做？`;
+      document.getElementById("choiceIntro").textContent = `${player.icon} ${player.name} 抽到${deckType}牌。事件牌庫會輪抽，抽完才重新洗牌。`;
       const grid = document.getElementById("choiceGrid");
       grid.innerHTML = "";
       pair.forEach((choice, index) => {
@@ -1584,6 +2223,7 @@
         grid.appendChild(card);
       });
       document.getElementById("choiceModal").style.display = "flex";
+      showToast(`${player.name} 抽到${deckType}牌，請做選擇。`, isChance ? "good" : "warn");
       setTurnButtons();
     }
 
@@ -1591,6 +2231,7 @@
       if (!pendingChoice) return;
       const player = game.players[pendingChoice.playerIndex];
       const choice = pendingChoice.pair[index];
+      const before = snapshotPlayer(player);
       addLog(`${player.name} 選擇事件：「${choice.title}」。`);
       choice.effect(player);
       pendingChoice = null;
@@ -1601,7 +2242,7 @@
       setTurnButtons();
       renderAll();
       bumpStats();
-      showToast(`事件結算：${choice.title}`, choice.type);
+      showPlayerDelta(player, before, `事件結算：${choice.title}`, choice.desc, choice.type);
       saveGame(false);
     }
 
@@ -1617,7 +2258,7 @@
     }
 
     function nightMarketIncome(player, deepNight = false) {
-      let income = paceValue(90 * player.shopLevel + player.popularity * 4);
+      let income = paceValue(90 * restaurantPower(player) + player.popularity * 4);
       if (player.role.id === "chef") income += 50;
       if (deepNight) income += 75;
       player.money += income;
@@ -1625,7 +2266,7 @@
       player.dailyPopularity += rolePopularityBonus(player, 1);
       player.dailyMarketMoney += income;
       if (deepNight && player.ingredients.length > 0 && Math.random() < 0.45) removeRandomIngredient(player);
-      addLog(`${player.name} 夜市擺攤成功，金幣 +${income}，人氣增加。`);
+      addLog(`${player.name} 夜市擺攤成功！餐廳實力 ${restaurantPower(player)}，金幣 +${income}，人氣增加。`);
       checkDaily(player);
     }
 
@@ -1676,6 +2317,227 @@
       }
     }
 
+    function handlePropertyLanding(player, before) {
+      if (!isPropertyEnabled()) return;
+      const prop = currentProperty();
+      if (!prop) return;
+      const owner = propertyOwner(prop);
+      if (!owner) {
+        if (player.laps < game.settings.buyUnlockLaps) {
+          addLog(`${player.name} 目前經過起點 ${player.laps} 次，尚未達到購買地點門檻 ${game.settings.buyUnlockLaps} 次。`);
+          return;
+        }
+        addLog(`${player.name} 停在可購買地點「${boardTiles[player.position].name}」，價格 ${prop.price} 金幣。`);
+        if (game.settings.auctionMode === "auto" && player.money < prop.price && Math.random() < 0.35) {
+          runAutoAuction(prop);
+        }
+        return;
+      }
+      if (owner === player) {
+        addLog(`${player.name} 回到自己的地產「${boardTiles[player.position].name}」。${canBuildHere(player, prop).ok ? "可建造或升級餐廳。" : canBuildHere(player, prop).reason}`);
+        return;
+      }
+      const rent = rentFor(prop);
+      if (rent <= 0) {
+        addLog(`${player.name} 停在 ${owner.name} 的抵押地產，免付過路費。`);
+        return;
+      }
+      player.money -= rent;
+      owner.money += rent;
+      addLog(`${player.name} 停在 ${owner.name} 的地產「${boardTiles[player.position].name}」，支付過路費 ${rent} 金幣。`);
+      showActionSummary("過路費結算", `${player.name} 支付給 ${owner.name}。`, [
+        { label: `🪙 ${player.name}`, value: `-${rent}` },
+        { label: `🪙 ${owner.name}`, value: `+${rent}` },
+        { label: "🏠 餐廳等級", value: prop.level === 0 ? "空地" : `${prop.level} 級` }
+      ], "warn");
+      normalizePlayer(player);
+      normalizePlayer(owner);
+    }
+
+    function buyProperty() {
+      if (game.gameOver || pendingChoice || !isPropertyEnabled()) return;
+      const player = currentPlayer();
+      const prop = currentProperty();
+      if (!prop) {
+        showActionSummary("無法購買", "這一格不是可購買地點。", [{ label: "📍 目前位置", value: boardTiles[player.position].name }], "warn");
+        return;
+      }
+      if (player.laps < game.settings.buyUnlockLaps) {
+        showActionSummary("尚未達到購買門檻", "購買地點是看每位玩家自己的經過起點次數，不需要等其他玩家。", [
+          { label: "🔁 你的圈數", value: `${player.laps} / ${game.settings.buyUnlockLaps}` },
+          { label: "📍 目前位置", value: boardTiles[player.position].name }
+        ], "warn");
+        return;
+      }
+      if (prop.owner !== null) {
+        const owner = propertyOwner(prop);
+        showActionSummary("已有地主", `這個地點已經由 ${owner.name} 擁有${prop.mortgaged ? "，目前是抵押中狀態" : ""}。`, [
+          { label: "🏷️ 地點", value: boardTiles[prop.tileIndex].name },
+          { label: "🏦 狀態", value: prop.mortgaged ? "抵押中：仍持有，但不收租、不能建造" : "正常持有" }
+        ], "warn");
+        return;
+      }
+      if (player.money < prop.price) {
+        showActionSummary("金幣不足", `購買「${boardTiles[prop.tileIndex].name}」需要 ${prop.price} 金幣。`, [{ label: "🪙 目前金幣", value: player.money }], "warn");
+        return;
+      }
+      const before = snapshotPlayer(player);
+      player.money -= prop.price;
+      prop.owner = game.currentPlayerIndex;
+      prop.mortgaged = false;
+      addLog(`${player.name} 購買地產「${boardTiles[prop.tileIndex].name}」，花費 ${prop.price} 金幣。`);
+      renderAll();
+      showPlayerDelta(player, before, "購買地點成功", `${player.name} 成為「${boardTiles[prop.tileIndex].name}」的新地主。`, "good");
+      saveGame(false);
+    }
+
+    function canBuildHere(player, prop) {
+      if (!prop) return { ok: false, reason: "這裡不是可建造地產。" };
+      if (prop.owner !== game.currentPlayerIndex) return { ok: false, reason: "必須停在自己的地產上才能建造。" };
+      if (prop.mortgaged) return { ok: false, reason: "抵押中的地產不能建造。" };
+      if (player.laps < game.settings.buildUnlockLaps) return { ok: false, reason: `需要經過起點 ${game.settings.buildUnlockLaps} 次後才能建造。` };
+      if (player.laps < game.settings.buyUnlockLaps) return { ok: false, reason: `尚未達到購買/經營地產門檻 ${game.settings.buyUnlockLaps} 次。` };
+      if (prop.level >= 5) return { ok: false, reason: "餐廳已經是最高 5 級。" };
+      return { ok: true, reason: "可建造。" };
+    }
+
+    function buildRestaurant() {
+      if (game.gameOver || pendingChoice || !isPropertyEnabled()) return;
+      const player = currentPlayer();
+      const prop = currentProperty();
+      const check = canBuildHere(player, prop);
+      if (!check.ok) {
+        showActionSummary("無法建造餐廳", check.reason, [
+          { label: "🔁 已經過起點", value: `${player.laps} / ${game.settings.buildUnlockLaps}` },
+          { label: "📍 目前位置", value: boardTiles[player.position].name }
+        ], "warn");
+        return;
+      }
+      const cost = Math.round(prop.buildCost * (1 + prop.level * 0.55));
+      if (player.money < cost) {
+        showActionSummary("建造金幣不足", `升到 ${prop.level + 1} 級餐廳需要 ${cost} 金幣。`, [{ label: "🪙 目前金幣", value: player.money }], "warn");
+        return;
+      }
+      const before = snapshotPlayer(player);
+      player.money -= cost;
+      prop.level += 1;
+      player.popularity += 1;
+      addLog(`${player.name} 在「${boardTiles[prop.tileIndex].name}」建造/升級餐廳到 ${prop.level} 級，花費 ${cost} 金幣。`);
+      renderAll();
+      showPlayerDelta(player, before, "餐廳建造成功", `「${boardTiles[prop.tileIndex].name}」現在是 ${prop.level} 級餐廳，過路費提升為 ${rentFor(prop)}。`, "good");
+      saveGame(false);
+    }
+
+    function buyPublicStock() {
+      if (game.gameOver || pendingChoice || game.settings.publicStockMode !== "on") return;
+      const player = currentPlayer();
+      const tile = boardTiles[player.position];
+      if (tile.type !== "公營") {
+        const prop = currentProperty();
+        const actionHint = prop && prop.owner === game.currentPlayerIndex
+          ? "這裡是你的私人地產，可以建造餐廳或抵押；公股只能在公營機構格購買。"
+          : prop && prop.owner === null
+            ? "這裡是可購買地點，可以購買地產；公股只能在公營機構格購買。"
+            : "公股只能在公營機構格購買。";
+        showActionSummary("這裡不能買公股", actionHint, [
+          { label: "📍 目前位置", value: tile.name },
+          { label: "🏦 公股購買地點", value: "合作金庫商會等公營機構格" }
+        ], "warn");
+        return;
+      }
+      const price = game.publicFund.sharePrice;
+      if (player.money < price) {
+        showActionSummary("金幣不足", `購買 1 股公營股份需要 ${price} 金幣。`, [{ label: "🪙 目前金幣", value: player.money }], "warn");
+        return;
+      }
+      const before = snapshotPlayer(player);
+      player.money -= price;
+      player.publicShares += 1;
+      game.publicFund.sharePrice = Math.round(game.publicFund.sharePrice * 1.08);
+      addLog(`${player.name} 購買 1 股公營股份，未來經過起點可領分紅。`);
+      renderAll();
+      showPlayerDelta(player, before, "購買公股成功", `目前持有 ${player.publicShares} 股，下一股價格 ${game.publicFund.sharePrice}。`, "good");
+      saveGame(false);
+    }
+
+    function payPublicDividends(player) {
+      if (game.settings.publicStockMode !== "on" || !player.publicShares) return;
+      const dividend = player.publicShares * game.publicFund.dividendBase;
+      player.money += dividend;
+      addLog(`${player.name} 領取公營股份分紅，金幣 +${dividend}。`);
+    }
+
+    function mortgageProperty() {
+      if (game.gameOver || pendingChoice || game.settings.mortgageMode !== "on" || !isPropertyEnabled()) return;
+      const player = currentPlayer();
+      const current = currentProperty();
+      const candidates = current && current.owner === game.currentPlayerIndex && !current.mortgaged
+        ? [current]
+        : game.properties
+          .filter(prop => prop && prop.owner === game.currentPlayerIndex && !prop.mortgaged)
+          .sort((a, b) => (b.level - a.level) || (b.price - a.price));
+      if (!candidates.length) {
+        showActionSummary("沒有可抵押地產", "你目前沒有未抵押的地產。", [{ label: "🏠 地產數", value: playerPropertyCount(game.currentPlayerIndex) }], "warn");
+        return;
+      }
+      const prop = candidates[0];
+      const before = snapshotPlayer(player);
+      const cash = Math.round((prop.price + prop.level * prop.buildCost * 0.55) * 0.5);
+      prop.mortgaged = true;
+      player.money += cash;
+      addLog(`${player.name} 抵押「${boardTiles[prop.tileIndex].name}」，取得 ${cash} 金幣。`);
+      renderAll();
+      showPlayerDelta(player, before, "抵押地產完成", `「${boardTiles[prop.tileIndex].name}」仍屬於你，但抵押期間不收過路費，也不能建造。可用「贖回抵押」恢復。`, "warn");
+      saveGame(false);
+    }
+
+    function redeemMortgage() {
+      if (game.gameOver || pendingChoice || game.settings.mortgageMode !== "on" || !isPropertyEnabled()) return;
+      const player = currentPlayer();
+      const current = currentProperty();
+      const candidates = current && current.owner === game.currentPlayerIndex && current.mortgaged
+        ? [current]
+        : game.properties
+          .filter(prop => prop && prop.owner === game.currentPlayerIndex && prop.mortgaged)
+          .sort((a, b) => b.price - a.price);
+      if (!candidates.length) {
+        showActionSummary("沒有可贖回地產", "你目前沒有抵押中的地產。", [{ label: "🔒 抵押地產", value: mortgagedPropertyCount(game.currentPlayerIndex) }], "warn");
+        return;
+      }
+      const prop = candidates[0];
+      const cost = Math.round((prop.price + prop.level * prop.buildCost * 0.55) * 0.6);
+      if (player.money < cost) {
+        showActionSummary("贖回金幣不足", `贖回「${boardTiles[prop.tileIndex].name}」需要 ${cost} 金幣。`, [{ label: "🪙 目前金幣", value: player.money }], "warn");
+        return;
+      }
+      const before = snapshotPlayer(player);
+      player.money -= cost;
+      prop.mortgaged = false;
+      addLog(`${player.name} 贖回「${boardTiles[prop.tileIndex].name}」，花費 ${cost} 金幣，恢復收租與建造權。`);
+      renderAll();
+      showPlayerDelta(player, before, "贖回抵押完成", `「${boardTiles[prop.tileIndex].name}」恢復正常持有，可收租與建造。`, "good");
+      saveGame(false);
+    }
+
+    function runAutoAuction(prop) {
+      const bidders = game.players
+        .map((player, index) => ({ player, index, bid: Math.min(player.money, Math.round(prop.price * (0.55 + Math.random() * 0.3))) }))
+        .filter(item => item.bid >= Math.round(prop.price * 0.5))
+        .sort((a, b) => b.bid - a.bid);
+      if (!bidders.length) {
+        addLog(`「${boardTiles[prop.tileIndex].name}」拍賣流標。`);
+        return;
+      }
+      const winner = bidders[0];
+      winner.player.money -= winner.bid;
+      prop.owner = winner.index;
+      addLog(`自動拍賣：「${boardTiles[prop.tileIndex].name}」由 ${winner.player.name} 以 ${winner.bid} 金幣得標。`);
+      showActionSummary("地產拍賣成交", `${winner.player.name} 低價取得「${boardTiles[prop.tileIndex].name}」。`, [
+        { label: "🏷️ 得標價", value: winner.bid },
+        { label: "🏠 地點", value: boardTiles[prop.tileIndex].name }
+      ], "good");
+    }
+
     function mediaChance(player) {
       if (hasTrendReady(player)) {
         player.popularity += rolePopularityBonus(player, 4);
@@ -1694,11 +2556,13 @@
     function tryCook() {
       if (game.gameOver || pendingChoice) return;
       const player = currentPlayer();
+      const before = snapshotPlayer(player);
       if (cookOne(player, false)) {
         checkRewards(player);
         checkDaily(player);
         renderAll();
         bumpStats();
+        showPlayerDelta(player, before, "料理完成", `${player.name} 成功出新菜，連擊與分數都更新了。`, "good");
         saveGame(false);
       } else {
         addLog(`${player.name} 目前食材不足，無法完成新的料理。`);
@@ -1749,6 +2613,7 @@
     function upgradeShop() {
       if (game.gameOver || pendingChoice) return;
       const player = currentPlayer();
+      const before = snapshotPlayer(player);
       if (player.shopLevel >= 4) {
         addLog(`${player.name} 的店面已經升到最高等級。`);
         return;
@@ -1775,6 +2640,7 @@
       checkRewards(player);
       checkDaily(player);
       renderAll();
+      showPlayerDelta(player, before, "店面升級", `${player.name} 的店面變得更吸引客人。`, "good");
       saveGame(false);
     }
 
@@ -1788,6 +2654,7 @@
         renderAll();
         return;
       }
+      const before = snapshotPlayer(player);
       player.role.skill(player);
       player.skillLastUsedRound = game.round;
       normalizePlayer(player);
@@ -1795,6 +2662,7 @@
       checkDaily(player);
       renderAll();
       bumpStats();
+      showPlayerDelta(player, before, `角色技能：${player.role.skillName}`, player.role.skillDesc, "good");
       playTone(780, 0.09, "sawtooth");
       saveGame(false);
     }
@@ -1814,6 +2682,7 @@
       }
       const targets = game.players.filter(p => p !== player).sort((a, b) => calculateScore(b) - calculateScore(a));
       const target = targets[0];
+      const before = snapshotPlayer(player);
       player.money -= cost;
       player.stealUsedThisTurn = true;
       const baseChance = 0.48 + player.shopLevel * 0.08 + (player.hypeBoost ? 0.18 : 0) - target.shopLevel * 0.05;
@@ -1840,6 +2709,7 @@
       checkDaily(player);
       checkDaily(target);
       renderAll();
+      showPlayerDelta(player, before, "擺攤搶客結算", `目標：${target.name}。成功會偷人氣，失敗會讓對手曝光。`, "good");
       saveGame(false);
     }
 
@@ -1937,7 +2807,19 @@
       const completedCount = getCompletedCount(player);
       const missionCount = player.missions.filter(m => m.completed).length;
       const achievementCount = player.achievements.filter(a => a.completed).length;
-      return player.money + player.popularity * 8 + player.flavor * 12 + completedCount * 115 + missionCount * 140 + achievementCount * 70 + player.combo * 25;
+      const playerIndex = game.players.indexOf(player);
+      const propertyValue = game.properties
+        .filter(prop => prop && prop.owner === playerIndex)
+        .reduce((sum, prop) => sum + Math.round(prop.price * 0.55) + prop.level * 85 + (prop.mortgaged ? -80 : 0), 0);
+      return player.money + propertyValue + player.publicShares * 95 + player.popularity * 8 + player.flavor * 12 + completedCount * 115 + missionCount * 140 + achievementCount * 70 + player.combo * 25;
+    }
+
+    function getBoardSlot(index) {
+      const size = 7;
+      if (index < size) return { row: size, col: size - index };
+      if (index < size * 2 - 1) return { row: size - (index - (size - 1)), col: 1 };
+      if (index < size * 3 - 2) return { row: 1, col: 1 + (index - (size * 2 - 2)) };
+      return { row: 1 + (index - (size * 3 - 3)), col: size };
     }
 
     function endGame() {
@@ -1950,7 +2832,7 @@
       ranking.forEach((p, index) => {
         html += `<tr><td>${index + 1}</td><td>${p.icon} ${p.name}</td><td>${p.role.name}</td><td>${p.money}</td><td>${p.popularity}</td><td>${p.flavor}</td><td>${getCompletedCount(p)}</td><td>${p.missions.filter(m => m.completed).length}</td><td>${p.achievements.filter(a => a.completed).length}</td><td>${p.combo}</td><td><strong>${calculateScore(p)}</strong></td></tr>`;
       });
-      html += `</tbody></table><p class="card-info">總分 = 金幣 + 人氣 x 8 + 風味值 x 12 + 料理 x 115 + 任務 x 140 + 成就 x 70 + 連擊 x 25</p>`;
+      html += `</tbody></table><p class="card-info">總分 = 金幣 + 地產價值 + 公股價值 + 人氣 x 8 + 風味值 x 12 + 料理 x 115 + 任務 x 140 + 成就 x 70 + 連擊 x 25</p>`;
       document.getElementById("rankResult").innerHTML = html;
       document.getElementById("resultModal").style.display = "flex";
       localStorage.removeItem(saveKey);
@@ -1966,20 +2848,56 @@
     function renderBoard() {
       const board = document.getElementById("board");
       board.innerHTML = "";
+      const player = currentPlayer();
+      const center = document.createElement("div");
+      center.className = "board-center";
+      center.innerHTML = `
+        <div class="board-center-title">島味巡迴</div>
+        <div class="board-center-copy">
+          外圈繞行一圈會經過起點拿巡迴營收。購買門檻 ${game.settings.buyUnlockLaps} 圈，建造門檻 ${game.settings.buildUnlockLaps} 圈，兩者都看個人圈數。
+        </div>
+        <div class="board-center-badges">
+          <span class="tag green">🔥 趨勢：${game.trend ? `${game.trend.area} / ${game.trend.ingredient}` : "準備中"}</span>
+          <span class="tag blue">🎯 委託：${game.daily ? game.daily.name : "準備中"}</span>
+          <span class="tag">🏠 地產：${isPropertyEnabled() ? "開啟" : "關閉"}</span>
+          <span class="tag">目前：${player ? player.icon + " " + player.name : "-"}</span>
+        </div>
+      `;
+      board.appendChild(center);
       boardTiles.forEach((tile, index) => {
         const playersHere = game.players.filter(player => player.position === index);
         const active = currentPlayer() && currentPlayer().position === index;
         const justLanded = game.lastLandedPosition === index;
+        const slot = getBoardSlot(index);
+        const prop = game.properties[index];
+        const owner = propertyOwner(prop);
+        const ownerLabel = prop && owner
+          ? (prop.mortgaged ? `抵押中：${owner.name}` : owner.name)
+          : prop ? prop.price : "";
+        const propertyHtml = prop ? `
+          <div class="property-ribbon" title="${owner ? `地主：${owner.name}${prop.mortgaged ? "（抵押中，不收租、不可建造）" : ""}` : `可購買：${prop.price} 金幣`}">
+            ${prop.mortgaged ? "🔒" : owner ? owner.icon : "💰"} ${ownerLabel}
+          </div>
+          <div class="building-row">${buildingIcons(prop.level)}${prop.mortgaged ? '<span class="building">🔒</span>' : ""}</div>
+        ` : "";
         const div = document.createElement("div");
         div.className = `tile tile-type-${tile.type}` + (active ? " active-tile" : "") + (justLanded ? " just-landed" : "");
-        const playerIcons = playersHere.map(player => `<span class="mini-player ${justLanded && player === currentPlayer() ? "move-pop" : ""}" title="${player.name}">${player.icon}</span>`).join("");
+        div.style.gridColumn = String(slot.col);
+        div.style.gridRow = String(slot.row);
+        const playerIcons = playersHere.map(player => {
+          const moving = game.movingPlayerIndex === game.players.indexOf(player);
+          const current = player === currentPlayer();
+          return `<span class="mini-player ${current ? "current-token" : ""} ${moving ? "moving-token" : ""} ${justLanded && current ? "move-pop" : ""}" title="${player.name}">${player.icon}</span>`;
+        }).join("");
         div.innerHTML = `
+          ${propertyHtml}
           <div class="tile-number">${index + 1}</div>
           <div class="tile-icon">${tile.icon}</div>
           <div class="tile-name">${tile.name}</div>
           <div class="tile-type">${tile.type}</div>
           <div class="tile-desc">${tile.desc}</div>
           <div class="players-on-tile">${playerIcons}</div>
+          <div class="tile-step">外圈 ${index + 1}/${boardTiles.length}</div>
         `;
         board.appendChild(div);
       });
@@ -1998,9 +2916,12 @@
       document.getElementById("money").textContent = player.money;
       document.getElementById("popularity").textContent = player.popularity;
       document.getElementById("flavor").textContent = player.flavor;
-      document.getElementById("shopLevel").textContent = player.shopLevel;
+      document.getElementById("shopLevel").textContent = highestRestaurantLevel(player);
       document.getElementById("cookCount").textContent = getCompletedCount(player);
       document.getElementById("score").textContent = calculateScore(player);
+      document.getElementById("laps").textContent = player.laps;
+      document.getElementById("propertyCount").textContent = `${activePropertyCount(game.currentPlayerIndex)} / ${playerPropertyCount(game.currentPlayerIndex)}`;
+      document.getElementById("publicShares").textContent = player.publicShares;
       document.getElementById("trendInfo").textContent = `熱門地區：${game.trend.area}｜熱門食材：${game.trend.ingredient}。命中趨勢完成料理可拿額外獎勵。`;
       const dailyProgress = game.completedDaily ? `已由 ${game.completedDaily} 完成。` : `${game.daily.desc} 目前進度：${game.daily.metric(player)} / ${game.daily.target}。`;
       document.getElementById("dailyInfo").textContent = `${game.daily.name}｜${dailyProgress} 獎勵：${game.daily.rewardText}`;
@@ -2015,7 +2936,8 @@
           被動能力：${player.role.passive}<br>
           角色技能：${player.role.skillName}｜${player.role.skillDesc}<br>
           技能狀態：${wait > 0 ? `冷卻中，還需 ${wait} 回合` : "可使用"}<br>
-          料理連擊：${player.combo}｜本回合搶客：${player.stealUsedThisTurn ? "已使用" : "可使用"}
+          料理連擊：${player.combo}｜經過起點：${player.laps} 次｜地產：${activePropertyCount(game.currentPlayerIndex)} 有效 / ${playerPropertyCount(game.currentPlayerIndex)} 持有｜抵押：${mortgagedPropertyCount(game.currentPlayerIndex)}｜公股：${player.publicShares} 股<br>
+          買地門檻：${game.settings.buyUnlockLaps} 圈｜建造門檻：${game.settings.buildUnlockLaps} 圈｜本回合搶客：${player.stealUsedThisTurn ? "已使用" : "可使用"}
         </div>
       `;
     }
@@ -2106,7 +3028,8 @@
             角色：${player.role.name}<br>
             位置：${boardTiles[player.position].name}<br>
             金幣 ${player.money}｜人氣 ${player.popularity}｜風味值 ${player.flavor}<br>
-            店面 ${player.shopLevel} 級｜料理 ${getCompletedCount(player)} 道｜任務 ${player.missions.filter(m => m.completed).length}｜成就 ${player.achievements.filter(a => a.completed).length}｜連擊 ${player.combo}
+            店面 ${player.shopLevel} 級｜料理 ${getCompletedCount(player)} 道｜任務 ${player.missions.filter(m => m.completed).length}｜成就 ${player.achievements.filter(a => a.completed).length}｜連擊 ${player.combo}<br>
+            經過起點 ${player.laps} 次｜地產 ${activePropertyCount(originalIndex)} 有效 / ${playerPropertyCount(originalIndex)} 持有｜抵押 ${mortgagedPropertyCount(originalIndex)}｜公股 ${player.publicShares} 股
           </div>
         `;
         box.appendChild(card);
@@ -2132,6 +3055,37 @@
     function setTurnButtons() {
       document.getElementById("rollBtn").disabled = game.gameOver || game.hasRolledThisTurn || game.isRolling || Boolean(pendingChoice);
       document.getElementById("endTurnBtn").disabled = game.gameOver || !game.hasRolledThisTurn || game.isRolling || Boolean(pendingChoice);
+      const player = currentPlayer();
+      if (!player) return;
+      const prop = currentProperty();
+      const tile = boardTiles[player.position];
+      const locked = game.gameOver || game.isRolling || Boolean(pendingChoice);
+      const buyBtn = document.getElementById("buyPropertyBtn");
+      const buildBtn = document.getElementById("buildRestaurantBtn");
+      const stockBtn = document.getElementById("buyPublicStockBtn");
+      const mortgageBtn = document.getElementById("mortgagePropertyBtn");
+      const redeemBtn = document.getElementById("redeemMortgageBtn");
+      if (buyBtn) {
+        buyBtn.disabled = locked || !isPropertyEnabled() || !prop || prop.owner !== null || player.laps < game.settings.buyUnlockLaps;
+        buyBtn.title = !prop ? "這格不是可購買地點" : prop.owner !== null ? "已有地主" : player.laps < game.settings.buyUnlockLaps ? `需要經過起點 ${game.settings.buyUnlockLaps} 次` : "購買目前地點";
+      }
+      if (buildBtn) {
+        const check = prop ? canBuildHere(player, prop) : { ok: false, reason: "這裡不是可建造地產。" };
+        buildBtn.disabled = locked || !isPropertyEnabled() || !check.ok;
+        buildBtn.title = check.reason;
+      }
+      if (stockBtn) {
+        stockBtn.disabled = locked || game.settings.publicStockMode !== "on";
+        stockBtn.title = tile.type === "公營" ? "購買公營股份" : "公股只能在公營機構格購買，按下可查看原因";
+      }
+      if (mortgageBtn) {
+        mortgageBtn.disabled = locked || game.settings.mortgageMode !== "on" || !isPropertyEnabled() || !game.properties.some(item => item && item.owner === game.currentPlayerIndex && !item.mortgaged);
+        mortgageBtn.title = "優先抵押目前停留的自有地產，否則抵押價值最高的自有地產";
+      }
+      if (redeemBtn) {
+        redeemBtn.disabled = locked || game.settings.mortgageMode !== "on" || !isPropertyEnabled() || !game.properties.some(item => item && item.owner === game.currentPlayerIndex && item.mortgaged);
+        redeemBtn.title = "贖回抵押地產，恢復收租與建造";
+      }
     }
 
     function addLog(message) {
@@ -2233,13 +3187,20 @@
       const saved = JSON.parse(raw);
       game = freshGameState();
       Object.assign(game, saved);
+      game.settings = { ...freshGameState().settings, ...(saved.settings || {}) };
       game.daily = dailyTasks.find(task => task.name === saved.dailyName) || dailyTasks[0];
+      if (!game.eventDeck || !game.eventDeck.length) game.eventDeck = shuffleIndexes(eventChoices.length);
+      if (!game.chanceDeck || !game.chanceDeck.length) game.chanceDeck = shuffleIndexes(chanceChoices.length);
+      if (!game.properties || !game.properties.length) setupPropertyMarket();
       game.players = saved.players.map(savedPlayer => {
         const role = roles.find(r => r.id === savedPlayer.roleId) || roles[0];
         const player = {
-          ...createPlayer(savedPlayer.name, role),
+          ...createPlayer(savedPlayer.name, role, savedPlayer.icon || role.icon),
           ...savedPlayer,
           role,
+          roleIcon: role.icon,
+          laps: savedPlayer.laps || 0,
+          publicShares: savedPlayer.publicShares || 0,
           missions: missionTemplates.map(template => ({ ...template, completed: savedPlayer.missions.some(m => m.name === template.name && m.completed) })),
           achievements: achievementTemplates.map(template => ({ ...template, completed: savedPlayer.achievements.some(a => a.name === template.name && a.completed) }))
         };
